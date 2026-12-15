@@ -3,149 +3,74 @@ import { Link } from "react-router-dom";
 import { FadeInSection } from "../components/FadeInSection";
 
 const pillars = [
-  {
-    icon: BookOpen,
-    title: "Ilmu Agama",
-    desc: "Pengajaran kitab kuning, Al-Qur'an, dan ilmu syariat secara mendalam dan terstruktur.",
-  },
-  {
-    icon: Heart,
-    title: "Akhlakul Karimah",
-    desc: "Pembentukan karakter mulia melalui keteladanan dan pembiasaan adab pesantren.",
-  },
-  {
-    icon: Shield,
-    title: "Pendidikan Formal",
-    desc: "Pendidikan formal berkualitas dari TK hingga perguruan tinggi dalam satu lingkungan.",
-  },
-  {
-    icon: Star,
-    title: "Tradisi Keilmuan",
-    desc: "Bagian dari Buntet Pesantren yang berdiri sejak 1758 — warisan ulama Nusantara.",
-  },
+  { icon: BookOpen, title: "Ilmu Agama", desc: "Pengajian kitab kuning, Al-Qur'an, dan ilmu syariat secara terarah." },
+  { icon: Heart, title: "Akhlakul Karimah", desc: "Pembentukan karakter melalui keteladanan dan pembiasaan adab pesantren." },
+  { icon: Shield, title: "Pendidikan Formal", desc: "Pendidikan formal berjenjang dalam lingkungan Buntet Pesantren." },
+  { icon: Star, title: "Tradisi Keilmuan", desc: "Bagian dari tradisi keilmuan Buntet Pesantren sejak 1758." },
 ];
 
 export default function Profile() {
   return (
-    <section id="profil" className="relative py-20 md:py-28 bg-white overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-50 rounded-full blur-3xl opacity-40 pointer-events-none -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-gold-50 rounded-full blur-3xl opacity-50 pointer-events-none translate-y-1/2 -translate-x-1/2" />
+    <section id="profil" className="relative overflow-hidden bg-white py-20 md:py-28">
+      <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 -translate-y-1/2 translate-x-1/2 rounded-full bg-primary-50 opacity-40 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 -translate-x-1/2 translate-y-1/2 rounded-full bg-gold-50 opacity-50 blur-3xl" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Main Content Grid 2x2 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-12 lg:gap-y-16 items-start">
-
-          {/* TOP LEFT: Heading & Short P */}
-          <FadeInSection delay={0.1} className="flex flex-col justify-center h-full">
-            <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-sm font-semibold rounded-full mb-6 ring-1 ring-inset ring-primary-500/10 w-fit">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-x-12 gap-y-12 lg:grid-cols-2 lg:gap-y-16">
+          <FadeInSection delay={0.1} className="flex h-full flex-col justify-center">
+            <span className="mb-6 inline-block w-fit rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
               Profil Pesantren
             </span>
-
-            {/* New Heading */}
             <div className="mb-4">
-              <img
-                src="/arabAsqBlack.png"
-                alt="مَعْهَدُ الشَّاكِرَةِ"
-                className="w-[180px] md:w-[220px] h-auto object-contain opacity-90"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
-              />
+              <img src="/arabAsqBlack.png" alt="مَعْهَدُ الشَّاكِرَةِ" className="h-auto w-[180px] object-contain opacity-90 md:w-[220px]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary-900 leading-tight mb-4 tracking-tight">
-              Ma&apos;had <br /> Asy-Syakiroh <br />
-              <span className="text-primary-600">Buntet Pesantren</span>
-            </h1>
-            <p className="text-lg md:text-xl text-gray-700 font-medium leading-relaxed border-l-4 border-gold-500 pl-4 bg-gradient-to-r from-gold-50/50 to-transparent py-2">
-              Mencetak santri <strong className="text-primary-800">berilmu</strong>, <strong className="text-primary-800">berakhlak</strong>, dan berlandaskan nilai Islam <span className="text-primary-800 font-bold"> Ahlussunnah Wal Jamaah </span> di lingkungan pesantren terpercaya sejak 1758.
+            <h2 className="mb-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl md:text-5xl lg:text-[3.25rem]">
+              Ma&apos;had Asy-Syakiroh Buntet Pesantren
+            </h2>
+            <p className="border-l-4 border-gold-500 bg-gradient-to-r from-gold-50/50 to-transparent py-2 pl-4 text-lg font-medium leading-relaxed text-gray-700 md:text-xl">
+              Mencetak santri <strong className="text-primary-800">berilmu</strong>, <strong className="text-primary-800">berakhlak</strong>, dan berlandaskan nilai Islam <span className="font-bold text-primary-800">Ahlussunnah Wal Jamaah</span>.
             </p>
           </FadeInSection>
 
-          {/* TOP RIGHT: Santri Image & Stats CTA */}
-          <FadeInSection delay={0.3} className="relative hidden lg:flex flex-col items-center justify-between h-full w-full">
-
-            {/* Image */}
-            <div className="relative w-full max-w-[250px] aspect-square mb-2 mt-2">
-              <div className="absolute inset-0 bg-primary-200/40 rounded-full blur-3xl translate-x-8 translate-y-8 pointer-events-none"></div>
-              <div className="absolute inset-0 bg-gold-200/30 rounded-full blur-3xl -translate-x-8 -translate-y-8 pointer-events-none"></div>
-              <img
-                src="/santri.png"
-                alt="Santri Ma'had Asy-Syakiroh"
-                className="relative z-10 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] hover:scale-105 transition-transform duration-500"
-              />
+          <FadeInSection delay={0.3} className="relative hidden h-full w-full flex-col items-center justify-between lg:flex">
+            <div className="relative mt-2 aspect-square w-full max-w-[250px]">
+              <div className="pointer-events-none absolute inset-0 translate-x-8 translate-y-8 rounded-full bg-primary-200/40 blur-3xl" />
+              <div className="pointer-events-none absolute inset-0 -translate-x-8 -translate-y-8 rounded-full bg-gold-200/30 blur-3xl" />
+              <img src="/santri.png" alt="Santri Ma'had Asy-Syakiroh" className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-transform duration-500 hover:scale-105" />
             </div>
-
-            {/* Stats CTA (Hanya Desktop) */}
-            <div className="w-full max-w-[360px] h-[100px] bg-primary-800 rounded-2xl px-2 py-2 shadow-xl border border-primary-700/50">
-              <div className="grid grid-cols-3 gap-1 text-center divide-x divide-primary-700/50">
-                <div className="flex flex-col items-center px-1">
-                  <div className="w-6 h-6 bg-primary-700/50 rounded-lg flex items-center justify-center mb-2">
-                    <BookOpen className="w-4 h-4 text-gold-400" />
-                  </div>
-                  <h4 className="text-lg font-bold text-white mb-0.5">10+</h4>
-                  <p className="text-[8px] text-gray-300 font-bold tracking-wider uppercase leading-tight">Program Pendidikan</p>
-                </div>
-                <div className="flex flex-col items-center px-1">
-                  <div className="w-6 h-6 bg-primary-700/50 rounded-lg flex items-center justify-center mb-2">
-                    <Users className="w-4 h-4 text-gold-400" />
-                  </div>
-                  <h4 className="text-lg font-bold text-white mb-0.5">500+</h4>
-                  <p className="text-[8px] text-gray-300 font-bold tracking-wider uppercase leading-tight">Santri Aktif</p>
-                </div>
-                <div className="flex flex-col items-center px-1">
-                  <div className="w-6 h-6 bg-primary-700/50 rounded-lg flex items-center justify-center mb-2">
-                    <Award className="w-4 h-4 text-gold-400" />
-                  </div>
-                  <h4 className="text-lg font-bold text-white mb-0.5">1758</h4>
-                  <p className="text-[8px] text-gray-300 font-bold tracking-wider uppercase leading-tight">Tahun Berdiri</p>
-                </div>
+            <div className="h-[100px] w-full max-w-[360px] rounded-2xl border border-primary-700/50 bg-primary-800 px-2 py-2 shadow-xl">
+              <div className="grid grid-cols-3 gap-1 divide-x divide-primary-700/50 text-center">
+                <div className="flex flex-col items-center px-1"><BookOpen className="mb-2 h-5 w-5 text-gold-400" /><h4 className="mb-0.5 text-lg font-bold text-white">10+</h4><p className="text-[8px] font-bold uppercase leading-tight tracking-wider text-gray-300">Program Pendidikan</p></div>
+                <div className="flex flex-col items-center px-1"><Users className="mb-2 h-5 w-5 text-gold-400" /><h4 className="mb-0.5 text-lg font-bold text-white">2</h4><p className="text-[8px] font-bold uppercase leading-tight tracking-wider text-gray-300">Unit Asrama</p></div>
+                <div className="flex flex-col items-center px-1"><Award className="mb-2 h-5 w-5 text-gold-400" /><h4 className="mb-0.5 text-lg font-bold text-white">1758</h4><p className="text-[8px] font-bold uppercase leading-tight tracking-wider text-gray-300">Sejarah Buntet</p></div>
               </div>
             </div>
           </FadeInSection>
 
-          {/* BOTTOM LEFT: Description + Blockquote + CTA */}
-          <FadeInSection delay={0.4} className="flex flex-col justify-start h-full">
-            <div className="space-y-4 text-gray-600 text-sm md:text-base leading-relaxed text-justify mb-8">
-              <p>
-                <strong className="text-primary-800">Ma&apos;had Asy-Syakiroh 1 &amp; 2</strong> merupakan salah satu unit pondok
-                pesantren di bawah naungan <strong className="text-primary-800">Yayasan Lembaga Pendidikan Islam Pondok Buntet Pesantren Cirebon</strong>.
-                Pondok Buntet Pesantren sendiri merupakan salah satu pondok pesantren tertua di Indonesia yang
-                didirikan oleh <strong className="text-primary-800">KH. Muqoyyim</strong> pada tahun <strong className="text-primary-800">1758</strong>.
-              </p>
-              <p>
-                Ma&apos;had Asy-Syakiroh 1 &amp; 2 saat ini diasuh oleh <strong className="text-primary-800">KH. Hasanuddin Kriyani</strong> dan <strong className="text-primary-800">Ny. Hj. Eni Khunaeniyah Fathoni</strong>.
-                Ma&apos;had Asy-Syakiroh 1 &amp; 2 berusaha mencetak santri yang berakhlakul karimah dan berilmu sesuai tuntunan Rasulullah SAW.
-              </p>
+          <FadeInSection delay={0.4} className="flex h-full flex-col justify-start">
+            <div className="mb-8 space-y-4 text-justify text-sm leading-relaxed text-gray-600 md:text-base">
+              <p><strong className="text-primary-800">Ma&apos;had Asy-Syakiroh 1 &amp; 2</strong> merupakan unit asrama pondok pesantren putra dan putri di bawah naungan <strong className="text-primary-800">YLPI Pondok Buntet Pesantren Cirebon</strong>.</p>
+              <p>Ma&apos;had ini menyatu dengan sejarah Pondok Buntet Pesantren yang dirintis oleh KH. Muqoyyim pada pertengahan abad ke-18. Di dalamnya, santri mendalami ilmu agama, membiasakan ibadah dan adab, serta menempuh pendidikan formal di sekolah dan madrasah lingkungan Buntet Pesantren.</p>
+              <p>Nama Asy-Syakiroh dinisbatkan kepada Hj. Hawa Syakiroh. Berhaluan Ahlussunnah wal Jama&apos;ah, ma&apos;had memadukan kitab kuning, kedisiplinan asrama, dan pembinaan akhlak sesuai tuntunan Rasulullah SAW.</p>
             </div>
 
-            <blockquote className="mt-2 border-l-4 border-primary-500 pl-5 py-2 mb-8">
-              <p className="font-arabic text-2xl text-primary-700 leading-loose mb-2">
-                طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ
-              </p>
-              <p className="text-xs text-gray-400 italic">
-                &quot;Menuntut ilmu adalah kewajiban bagi setiap Muslim.&quot; &mdash; H.R. Ibnu Majah
-              </p>
+            <blockquote className="mb-8 mt-2 border-l-4 border-primary-500 py-2 pl-5">
+              <p className="font-arabic mb-2 text-2xl leading-loose text-primary-700">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</p>
+              <p className="text-xs italic text-gray-400">&quot;Menuntut ilmu adalah kewajiban bagi setiap Muslim.&quot; &mdash; H.R. Ibnu Majah</p>
             </blockquote>
 
-            <div className="mt-2">
-              <Link
-                to="/daftar"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary-700 text-white font-bold text-sm rounded-xl hover:bg-primary-600 transition-all duration-300 shadow-lg shadow-primary-900/20 hover:-translate-y-0.5"
-              >
-                Daftar Sekarang <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+            <Link to="/profile" className="inline-flex w-fit items-center gap-2 rounded-xl bg-primary-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-600">
+              Lihat Profil Lengkap <ArrowRight className="h-4 w-4" />
+            </Link>
           </FadeInSection>
 
-          {/* BOTTOM RIGHT: Pillars grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6 items-start">
-            {pillars.map(({ icon: Icon, title, desc }, idx) => (
-              <FadeInSection key={title} delay={0.2 + idx * 0.1}>
-                <div className="group p-6 rounded-2xl border border-gray-100 hover:border-primary-200 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white h-full">
-                  <div className="w-11 h-11 bg-primary-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-100 transition-colors">
-                    <Icon className="w-5 h-5 text-primary-700" />
-                  </div>
-                  <h3 className="font-bold text-primary-800 mb-2 text-sm">{title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>
+          <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:gap-6">
+            {pillars.map(({ icon: Icon, title, desc }, index) => (
+              <FadeInSection key={title} delay={0.2 + index * 0.1}>
+                <div className="group h-full rounded-2xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 transition-colors group-hover:bg-primary-100"><Icon className="h-5 w-5 text-primary-700" /></div>
+                  <h3 className="text-sm font-bold text-primary-800">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-500">{desc}</p>
                 </div>
               </FadeInSection>
             ))}

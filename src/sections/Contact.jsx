@@ -44,14 +44,14 @@ export default function Contact() {
         <FadeInSection delay={0.1}>
           <div className="text-center mb-10 md:mb-16">
             <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-sm font-semibold rounded-full mb-4 ring-1 ring-inset ring-primary-500/10">
-              Kontak Pendaftaran
+              Kontak dan Lokasi
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
               Hubungi Pengurus Kami
             </h2>
             <p className="text-gray-500 mt-4 max-w-md mx-auto text-sm md:text-base">
-              Tim pengurus siap membantu proses pendaftaran dan menjawab
-              pertanyaan Anda.
+              Hubungi pengurus unit putra atau putri untuk informasi ma&apos;had,
+              kegiatan santri, pendidikan, dan proses pendaftaran.
             </p>
           </div>
         </FadeInSection>

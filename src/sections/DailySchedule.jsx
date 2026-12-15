@@ -57,6 +57,24 @@ const categoryConfig = {
   },
 };
 
+const weeklyActivities = [
+  { day: "Selasa", title: "Bahtsul Masail", desc: "Kajian dan musyawarah kitab untuk memperdalam pemahaman hukum Islam." },
+  { day: "Kamis", title: "Sholawat & Khitobah", desc: "Pembacaan Sholawat Barzanji, latihan pidato, dan nadhoman." },
+  { day: "Jum'at", title: "Ro'an & Pengembangan Bakat", desc: "Kerja bakti, ziarah kubur, latihan qiro'ah, kaligrafi, serta olahraga." },
+];
+
+const annualActivities = [
+  "Haul sesepuh Buntet",
+  "Khotmil Qur'an dan Akhirussanah",
+  "Ziarah Walisongo",
+  "Ngaji Pasaran Ramadhan",
+  "Seminar dan pelatihan santri",
+  "Perlombaan antar santri",
+  "Maulid Nabi Muhammad SAW",
+  "Qishotul Mi&apos;raj",
+  "Hari Santri Nasional",
+];
+
 function TimelineItem({ item, isLast }) {
   const cfg = categoryConfig[item.category];
   return (
@@ -167,6 +185,40 @@ export default function DailySchedule() {
             ))}
           </div>
         </div>
+
+        <FadeInSection delay={0.5}>
+          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <div className="mb-5">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Ritme Kebersamaan</span>
+                <h3 className="mt-2 text-2xl font-extrabold text-gray-900">Kegiatan Mingguan</h3>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {weeklyActivities.map((item) => (
+                  <div key={item.day} className="rounded-2xl border border-gray-200 bg-slate-50/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:bg-white hover:shadow-lg">
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-600">{item.day}</p>
+                    <h4 className="mt-2 font-bold text-gray-900">{item.title}</h4>
+                    <p className="mt-2 text-xs leading-relaxed text-gray-500">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-5">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Agenda Pesantren</span>
+                <h3 className="mt-2 text-2xl font-extrabold text-gray-900">Kegiatan Tahunan</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {annualActivities.map((activity) => (
+                  <span key={activity} className="rounded-full border border-primary-100 bg-primary-50 px-3 py-2 text-xs font-semibold text-primary-700">
+                    {activity}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </FadeInSection>
 
         <FadeInSection delay={0.6}>
           <p className="text-center text-xs text-gray-400 mt-8 font-medium">

@@ -155,6 +155,7 @@ async function parseAppsScriptResponse(response) {
   }
 }
 
+
 export async function submitToSpreadsheet(formData) {
   if (!APPS_SCRIPT_URL) {
     throw new Error(
@@ -180,7 +181,7 @@ export async function submitToSpreadsheet(formData) {
     console.error("Fetch Apps Script Error:", error);
 
     throw new Error(
-      "Gagal terhubung ke Google Apps Script. Periksa deployment Web App dan koneksi internet.",
+      "Gagal terhubung ke Google Apps Script. Periksa deployment Web App dan koneksi internet.", { cause: error },
     );
   }
 
@@ -192,7 +193,7 @@ export async function submitToSpreadsheet(formData) {
     console.error("Invalid JSON response:", err);
 
     throw new Error(
-      "Apps Script memberikan response tidak valid. Pastikan URL /exec benar dan deployment terbaru sudah digunakan.",
+      "Apps Script memberikan response tidak valid. Pastikan URL /exec benar dan deployment terbaru sudah digunakan.", { cause: err }
     );
   }
 

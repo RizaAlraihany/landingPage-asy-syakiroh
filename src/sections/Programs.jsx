@@ -12,36 +12,38 @@ import { FadeInSection } from "../components/FadeInSection";
 import { StaggerContainer, StaggerItem } from "../components/StaggerContainer";
 
 const formal = [
-  { icon: GraduationCap, name: "TK / Raudhatul Athfal" },
-  { icon: GraduationCap, name: "MI (Madrasah Ibtidaiyah)" },
-  { icon: GraduationCap, name: "MTs (Madrasah Tsanawiyah)" },
-  { icon: GraduationCap, name: "MA (Madrasah Aliyah)" },
-  { icon: GraduationCap, name: "MAN (Madrasah Aliyah Negeri)" },
-  { icon: Cpu, name: "SMK — TKRO & Multimedia" },
-  { icon: Stethoscope, name: "AKPER (Akademi Keperawatan)" },
-  { icon: GraduationCap, name: "Dan lain-lain" },
+  { icon: GraduationCap, name: "TK Al-Anwar" },
+  { icon: GraduationCap, name: "MI Wathoniyah NU" },
+  { icon: GraduationCap, name: "MTs NU Putra 1, Putra 2 & Putri 3" },
+  { icon: GraduationCap, name: "MA NU Putra & Putri" },
+  { icon: Cpu, name: "SMKPK Mekanika" },
+  { icon: GraduationCap, name: "MAN 3 Cirebon" },
+  { icon: Stethoscope, name: "AKPER Buntet Pesantren" },
+  { icon: GraduationCap, name: "Institut Agama Islam" },
+  { icon: GraduationCap, name: "PKBM Paket B & C" },
+  { icon: Cpu, name: "BLKK dan LPK" },
 ];
 
 const nonformal = [
   {
     icon: BookOpen,
-    name: "Tahfidz Al-Qur'an",
-    desc: "Program hafalan Al-Qur'an 30 juz dengan metode terstruktur dan pembimbing berpengalaman.",
+    name: "Lembaga Pendidikan Al-Qur'an",
+    desc: "Pengajian Al-Qur'an rutin pagi dan sore sebagai pembiasaan membaca dan memahami Al-Qur'an.",
   },
   {
     icon: BookMarked,
-    name: "Diniyah",
-    desc: "Pengajian ilmu agama seperti fiqih, akidah, tafsir, dan hadits secara mendalam.",
+    name: "Dirosah Diniyah",
+    desc: "Pengajian kitab dan dirosah diniyyah berjenjang setiap malam dalam tradisi pesantren.",
   },
   {
     icon: BookOpen,
     name: "Bahtsul Masail",
-    desc: "Forum diskusi dan kajian hukum Islam dalam tradisi pesantren Ahlussunnah wal Jamaah.",
+    desc: "Kajian dan diskusi hukum Islam untuk melatih kedalaman berpikir serta tradisi musyawarah.",
   },
   {
     icon: Mic2,
     name: "Khitobah",
-    desc: "Pelatihan pidato, dakwah, dan retorika Islami untuk membentuk santri yang komunikatif.",
+    desc: "Latihan ceramah, pidato, dan kemampuan dakwah agar santri komunikatif dan percaya diri.",
   },
 ];
 
@@ -78,8 +80,8 @@ export default function Programs() {
               Pendidikan Lengkap, Satu Atap
             </h2>
             <p className="text-white/70 mt-2 max-w-xl mx-auto text-sm md:text-base">
-              Formal dan non-formal berjalan beriringan — menjamin santri unggul
-              di dua dunia.
+              Pendidikan formal dikelola di lingkungan YLPI Buntet Pesantren, sementara
+              pendidikan kepesantrenan dibina melalui pengajian dan pembiasaan di ma&apos;had.
             </p>
           </div>
         </FadeInSection>
