@@ -41,7 +41,7 @@ function PortraitFrame({ src, alt, flip = false, className = "" }) {
         alt={alt}
         className={`h-full w-full object-cover object-top ${flip ? "-scale-x-100" : ""}`}
         onError={(event) => {
-          event.currentTarget.src = "/santri.png";
+          event.currentTarget.url = "https://res.cloudinary.com/wqjvzlr6/image/upload/v1798204612/WEBSITE.png";
         }}
       />
     </div>
@@ -63,7 +63,7 @@ export default function AboutInformation() {
 
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
             <div className="min-w-0 lg:col-span-4">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-primary-50/60">
+              <div className="relative h-[460px] overflow-hidden rounded-2xl bg-primary-50/60 sm:h-[520px] lg:aspect-[3/4] lg:h-auto">
                 <div className="absolute inset-x-0 bottom-0 top-16">
                   <img
                     src="/abah.png"
@@ -173,7 +173,7 @@ export default function AboutInformation() {
             </FadeInSection>
 
             <FadeInSection delay={0.3} className="min-w-0 lg:col-span-4">
-              <PortraitFrame src="/MAS_DEDE.png" alt="Mas Dede atau Gus Babe" flip className="aspect-[3/4] w-full" />
+              <PortraitFrame src="/MAS_DEDE.png" alt="Mas Dede atau Gus Babe" flip className="h-[460px] w-full sm:h-[520px] lg:aspect-[3/4] lg:h-auto" />
             </FadeInSection>
           </div>
 
