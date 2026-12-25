@@ -34,17 +34,23 @@ const santriGallerySlots = [
 const eyebrowClass = "text-[10px] font-semibold uppercase tracking-wider text-primary-600 sm:text-[11px]";
 const sectionHeadingClass = "section-heading mt-3 text-primary-900";
 
-function PortraitFrame({ src, alt, flip = false, className = "" }) {
+function PortraitFrame({ src, alt, flip = false, name, role, className = "" }) {
   return (
-    <div className={`overflow-hidden rounded-2xl bg-primary-50/60 ${className}`}>
+    <div className={`relative min-h-0 overflow-hidden rounded-2xl bg-primary-50/60 ${className}`}>
       <img
         src={src}
         alt={alt}
-        className={`h-full w-full object-cover object-top ${flip ? "-scale-x-100" : ""}`}
+        className={`absolute inset-0 h-full w-full object-cover object-top ${flip ? "-scale-x-100" : ""}`}
         onError={(event) => {
           event.currentTarget.src = SANTRI_IMAGE_URL;
         }}
       />
+      {name && role && (
+        <div className="absolute bottom-3 left-3 right-3 z-10 rounded-xl border border-white/20 bg-[#0e4a38]/65 px-3.5 py-2.5 text-white shadow-sm backdrop-blur-md">
+          <p className="text-sm font-semibold leading-snug sm:text-base">{name}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-white/75 sm:text-sm">{role}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -62,24 +68,16 @@ export default function AboutInformation() {
             <p className="section-copy mt-2 max-w-2xl text-pretty text-slate-600">Pesan pengasuh untuk keluarga besar Ma&apos;had Asy-Syakiroh Buntet Pesantren.</p>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-6">
-            <div className="min-w-0">
-              <div className="relative h-[460px] overflow-hidden rounded-2xl bg-primary-50/60 sm:h-[520px] lg:aspect-[3/4] lg:h-auto">
-                <div className="absolute inset-x-0 bottom-0 top-16">
-                  <img
-                    src="/abah.png"
-                    alt="Kyai Pengasuh Ma'had Asy-Syakiroh"
-                    className="h-full w-full object-cover object-top -scale-x-100"
-                    onError={(event) => {
-                      event.currentTarget.src = SANTRI_IMAGE_URL;
-                    }}
-                  />
-                </div>
-                <div className="absolute left-3 right-3 top-3 z-10 rounded-xl border border-white/20 bg-[#0e4a38]/60 px-3.5 py-2.5 text-white shadow-sm backdrop-blur-md">
-                  <p className="text-sm font-semibold leading-snug sm:text-base">[ISI: Nama Penyampai Sambutan]</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-white/75 sm:text-sm">[ISI: Jabatan / Pengasuh Ma&apos;had]</p>
-                </div>
-              </div>
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-6">
+            <div className="min-w-0 lg:h-full">
+              <PortraitFrame
+                src="/abah.png"
+                alt="Kyai Pengasuh Ma'had Asy-Syakiroh"
+                flip
+                name="[ISI: Nama Penyampai Sambutan]"
+                role="[ISI: Jabatan / Pengasuh Ma'had]"
+                className="aspect-[3/4] max-h-[380px] w-full lg:h-full lg:aspect-auto lg:max-h-none"
+              />
             </div>
 
             <article className="min-w-0 w-full border-l-2 border-emerald-800/30 pl-4 text-pretty text-sm font-normal leading-[1.65] text-slate-700 sm:pl-5">
@@ -163,8 +161,8 @@ export default function AboutInformation() {
             </div>
           </FadeInSection>
 
-          <div className="mt-8 grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
-            <FadeInSection delay={0.2} className="min-w-0 lg:col-span-8">
+          <div className="mt-8 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-6">
+            <FadeInSection delay={0.2} className="min-w-0 lg:h-full">
               <article className="section-copy space-y-3 leading-[1.55] text-slate-600 sm:leading-relaxed">
                 <p><strong className="font-bold text-primary-900">Ma&apos;had Asy-Syakiroh 1 &amp; 2</strong> merupakan salah satu unit asrama putra dan putri di bawah naungan <strong className="font-bold text-primary-900">Yayasan Lembaga Pendidikan Islam (YLPI) Pondok Buntet Pesantren</strong>, Desa Mertapada Kulon, Kecamatan Astanajapura, Kabupaten Cirebon.</p>
                 <p>Keberadaan ma&apos;had ini menyatu dengan sejarah panjang <strong className="font-bold text-primary-900">Pondok Buntet Pesantren</strong>, salah satu lembaga pendidikan Islam tertua di Indonesia yang dirintis oleh <strong className="font-bold text-primary-900">KH. Muqoyyim</strong> pada pertengahan abad ke-18. Sebagai bagian dari sistem pesantren yang terintegrasi, Ma&apos;had Asy-Syakiroh hadir untuk mewadahi santri mendalami ilmu agama (<em>tafaqquh fiddin</em>) sekaligus menempuh pendidikan formal di sekolah dan madrasah di lingkungan Buntet Pesantren.</p>
@@ -173,8 +171,15 @@ export default function AboutInformation() {
               </article>
             </FadeInSection>
 
-            <FadeInSection delay={0.3} className="min-w-0 lg:col-span-4">
-              <PortraitFrame src="/MAS_DEDE.png" alt="Mas Dede atau Gus Babe" flip className="h-[460px] w-full sm:h-[520px] lg:aspect-[3/4] lg:h-auto" />
+            <FadeInSection delay={0.3} className="min-w-0 lg:h-full">
+              <PortraitFrame
+                src="/MAS_DEDE.png"
+                alt="Mas Dede atau Gus Babe"
+                flip
+                name="[ISI: Nama]"
+                role="[ISI: Jabatan]"
+                className="aspect-[3/4] max-h-[380px] w-full lg:h-full lg:aspect-auto lg:max-h-none"
+              />
             </FadeInSection>
           </div>
 
