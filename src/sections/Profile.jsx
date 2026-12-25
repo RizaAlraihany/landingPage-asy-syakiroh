@@ -33,13 +33,13 @@ export default function Profile() {
             </p>
           </FadeInSection>
 
-          <FadeInSection delay={0.3} className="relative hidden h-full w-full flex-col items-center justify-between lg:flex">
-            <div className="relative mt-2 aspect-square w-full max-w-[250px]">
+          <FadeInSection delay={0.3} className="relative hidden h-full w-full flex-col items-stretch lg:flex">
+            <div className="relative mt-2 h-[360px] w-full overflow-hidden rounded-t-2xl bg-primary-50/60">
               <div className="pointer-events-none absolute inset-0 translate-x-8 translate-y-8 rounded-full bg-primary-200/40 blur-3xl" />
               <div className="pointer-events-none absolute inset-0 -translate-x-8 -translate-y-8 rounded-full bg-gold-200/30 blur-3xl" />
-              <img src={SANTRI_IMAGE_URL} alt="Santri Ma'had Asy-Syakiroh" className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-transform duration-500 hover:scale-105" />
+              <img src={SANTRI_IMAGE_URL} alt="Santri Ma'had Asy-Syakiroh" className="absolute inset-0 z-10 h-full w-full object-cover object-top drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-transform duration-500 hover:scale-105" />
             </div>
-            <div className="h-[100px] w-full max-w-[360px] rounded-2xl border border-primary-700/50 bg-primary-800 px-2 py-2 shadow-xl">
+            <div className="h-[100px] w-full rounded-b-2xl border border-primary-700/50 bg-primary-800 px-2 py-2 shadow-xl">
               <div className="grid grid-cols-3 gap-1 divide-x divide-primary-700/50 text-center">
                 <div className="flex flex-col items-center px-1"><BookOpen className="mb-2 h-5 w-5 text-gold-400" /><h4 className="mb-0.5 text-lg font-bold text-white">10+</h4><p className="text-[8px] font-bold uppercase leading-tight tracking-wider text-gray-300">Program Pendidikan</p></div>
                 <div className="flex flex-col items-center px-1"><Users className="mb-2 h-5 w-5 text-gold-400" /><h4 className="mb-0.5 text-lg font-bold text-white">2</h4><p className="text-[8px] font-bold uppercase leading-tight tracking-wider text-gray-300">Unit Asrama</p></div>
@@ -65,13 +65,13 @@ export default function Profile() {
             </Link>
           </FadeInSection>
 
-          <div className="grid grid-cols-2 items-start gap-3 lg:gap-6">
+          <div className="grid grid-cols-2 items-start gap-3 lg:gap-3">
             {pillars.map(({ icon: Icon, title, desc }, index) => (
               <FadeInSection key={title} delay={0.2 + index * 0.1}>
-                <div className="group h-full rounded-2xl border border-gray-100 bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg sm:p-4 lg:p-6">
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50 transition-colors group-hover:bg-primary-100 sm:h-10 sm:w-10 lg:mb-4 lg:h-11 lg:w-11"><Icon className="h-4 w-4 text-primary-700 sm:h-5 sm:w-5" /></div>
-                  <h3 className="text-sm font-bold leading-snug text-primary-800 sm:text-base lg:text-sm">{title}</h3>
-                  <p className="mt-1.5 text-[11px] leading-snug text-gray-500 sm:text-xs lg:mt-2 lg:text-sm lg:leading-relaxed">{desc}</p>
+                <div className="group h-full rounded-2xl border border-gray-100 bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg sm:p-4 lg:p-3.5">
+                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50 transition-colors group-hover:bg-primary-100 sm:h-10 sm:w-10 lg:mb-2 lg:h-8 lg:w-8"><Icon className="h-4 w-4 text-primary-700 sm:h-5 sm:w-5 lg:h-4 lg:w-4" /></div>
+                  <h3 className="text-sm font-bold leading-snug text-primary-800 sm:text-base lg:text-xs lg:font-semibold">{title}</h3>
+                  <p className="mt-1.5 text-[11px] leading-snug text-gray-500 sm:text-xs lg:mt-1.5 lg:text-[11px] lg:leading-snug">{desc}</p>
                 </div>
               </FadeInSection>
             ))}
