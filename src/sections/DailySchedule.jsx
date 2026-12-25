@@ -198,7 +198,7 @@ export default function DailySchedule() {
                   <div key={item.day} className="rounded-2xl border border-gray-200 bg-slate-50/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:bg-white hover:shadow-lg">
                     <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-600">{item.day}</p>
                     <h4 className="mt-2 font-bold text-gray-900">{item.title}</h4>
-                    <p className="mt-2 text-xs leading-relaxed text-gray-500">{item.desc}</p>
+                    <p className="section-card-copy mt-2 text-gray-500">{item.desc}</p>
                   </div>
                 ))}
               </div>

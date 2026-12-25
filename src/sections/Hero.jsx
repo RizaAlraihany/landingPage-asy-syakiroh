@@ -109,7 +109,7 @@ function HeroCopy({ mobile = false, showActions = true }) {
       >
         {mobile
           ? "Tempat santri mendalami ilmu agama, membiasakan ibadah harian, dan menempuh pendidikan formal."
-          : "Ma&apos;had Asy-Syakiroh 1 &amp; 2 merupakan Asrama putra dan putri di bawah YLPI Pondok Buntet Pesantren, Cirebon. Tempat santri mendalami ilmu agama, ibadah harian, dan pendidikan formal."}
+          : "Ma'had Asy-Syakiroh 1 & 2 merupakan Asrama putra dan putri di bawah YLPI Pondok Buntet Pesantren, Cirebon. Tempat santri mendalami ilmu agama, ibadah harian, dan pendidikan formal."}
       </motion.p>
 
       {showActions && <HeroActions mobile={mobile} />}

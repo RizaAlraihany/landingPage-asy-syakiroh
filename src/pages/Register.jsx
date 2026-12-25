@@ -13,7 +13,7 @@ export default function Register() {
           <h1 className="section-heading text-primary-800">
             Daftar Sebagai Santri
           </h1>
-          <p className="text-gray-500 mt-2 text-sm">
+          <p className="section-copy text-gray-500 mt-2">
             Ma'had Asy-Syakiroh Buntet Pesantren Cirebon
           </p>
         </div>
@@ -27,19 +27,19 @@ export default function Register() {
               <p className="text-[11px] font-bold uppercase tracking-widest text-gold-600 mb-0.5">
                 Tahun Ajaran 2026/2027
               </p>
-              <h2 className="text-lg font-extrabold text-primary-900 leading-tight">
+              <h2 className="section-subheading text-primary-900">
                 PENERIMAAN SANTRI BARU 2026
               </h2>
             </div>
           </div>
 
-          <p className="text-sm text-gray-600 leading-relaxed">
+          <p className="section-copy text-gray-600">
             Formulir Pendaftaran Santri Baru Pondok Pesantren Putra–Putri{" "}
             <strong className="text-primary-800">Asy-Syakiroh 1 &amp; 2</strong>{" "}
             Buntet Pesantren Cirebon Tahun Ajaran 2026/2027.
           </p>
 
-          <p className="text-sm text-gray-600 leading-relaxed">
+          <p className="section-copy text-gray-600">
             Formulir ini digunakan untuk proses <strong className="text-primary-800">pendataan calon santri</strong>{" "}
             yang akan menempuh pendidikan dan pembinaan di lingkungan pesantren. Mohon mengisi seluruh
             data dengan <strong className="text-primary-800">lengkap, jujur, dan sesuai dokumen resmi</strong>{" "}

@@ -131,7 +131,7 @@ export default function RegistrationFlow() {
                       <h3 className="section-subheading text-white mb-3">
                         {step.title}
                       </h3>
-                      <p className="text-white/70 text-sm leading-relaxed mb-8 flex-1">
+                      <p className="section-copy text-white/70 mb-8 flex-1">
                         {step.desc}
                       </p>
 
@@ -139,7 +139,7 @@ export default function RegistrationFlow() {
                         {step.details.map((d) => (
                           <li
                             key={d}
-                            className="flex items-start gap-3 text-sm text-white/90 font-medium"
+                            className="section-copy flex items-start gap-3 text-white/90 font-medium"
                           >
                             <CheckCircle2
                               className={`w-5 h-5 ${c.check} flex-shrink-0 mt-0.5`}

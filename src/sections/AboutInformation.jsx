@@ -109,7 +109,7 @@ export default function AboutInformation() {
               <h2 className="section-heading mt-5 text-primary-900">
                 Visi dan Misi Ma&apos;had
               </h2>
-              <blockquote className="mt-6 border-l-4 border-gold-500 bg-gold-50/50 px-5 py-4 text-left text-base font-semibold leading-relaxed text-primary-900 md:px-7 md:text-lg">
+              <blockquote className="section-lead mt-6 border-l-4 border-gold-500 bg-gold-50/50 px-5 py-4 text-left font-semibold text-primary-900 md:px-7">
                 Terwujudnya generasi muslim yang berilmu, berakhlakul karimah, mandiri, dan mampu memberikan manfaat bagi agama, masyarakat, bangsa, dan negara.
               </blockquote>
             </div>
@@ -120,7 +120,7 @@ export default function AboutInformation() {
               <h3 className="section-subheading text-primary-900">Misi</h3>
               <ol className="mt-5 space-y-3">
                 {missions.map((mission, index) => (
-                  <li key={mission} className="flex items-start gap-3 text-sm leading-relaxed text-gray-600 md:text-base">
+                  <li key={mission} className="section-copy flex items-start gap-3 text-gray-600">
                     <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-bold text-primary-700">{index + 1}</span>
                     <span>{mission}</span>
                   </li>
@@ -137,7 +137,7 @@ export default function AboutInformation() {
                       <Icon className="h-5 w-5" />
                     </div>
                     <h4 className="mt-4 text-base font-bold leading-tight text-gray-900">{title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-500">{description}</p>
+                    <p className="section-card-copy mt-2 text-gray-500">{description}</p>
                   </div>
                 ))}
               </div>
@@ -173,7 +173,7 @@ export default function AboutInformation() {
               <div className="mb-6 text-center">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Dokumentasi Ma&apos;had</span>
                 <h3 className="section-subheading mt-2 text-primary-900">Galeri Kegiatan Santri</h3>
-                <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-gray-500">Foto kegiatan santri akan ditambahkan setelah dokumentasi siap.</p>
+                <p className="section-copy mx-auto mt-2 max-w-2xl text-gray-500">Foto kegiatan santri akan ditambahkan setelah dokumentasi siap.</p>
               </div>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {santriGallerySlots.map((title) => (

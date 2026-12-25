@@ -157,7 +157,7 @@ export default function Programs() {
                         <p className="font-bold text-gray-800 text-sm mb-1 group-hover:text-gold-700 transition-colors">
                           {name}
                         </p>
-                        <p className="text-xs text-gray-500 leading-relaxed">
+                        <p className="section-card-copy text-gray-500">
                           {desc}
                         </p>
                       </div>

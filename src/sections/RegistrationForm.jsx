@@ -199,7 +199,7 @@ export default function RegistrationForm() {
         <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
           <CheckCircle2 className="w-8 h-8 text-green-600" />
         </div>
-        <h2 className="text-2xl font-extrabold text-primary-900 mb-3">Pendaftaran Berhasil! 🎉</h2>
+        <h2 className="section-subheading text-primary-900 mb-3">Pendaftaran Berhasil! 🎉</h2>
         <p className="text-gray-600 text-sm mb-2">
           Data <strong className="text-primary-800">{form.namaLengkap}</strong> telah kami terima.
         </p>

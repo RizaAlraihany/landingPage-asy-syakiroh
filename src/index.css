@@ -60,6 +60,11 @@
     line-height: 1.65;
   }
 
+  .section-card-copy {
+    font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+    line-height: 1.6;
+  }
+
   .card {
     @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
   }
