@@ -10,7 +10,7 @@ export default function Register() {
           <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-sm font-semibold rounded-full mb-4 ring-1 ring-inset ring-primary-500/10">
             Formulir Pendaftaran
           </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-primary-800 tracking-tight">
+          <h1 className="section-heading text-primary-800">
             Daftar Sebagai Santri
           </h1>
           <p className="text-gray-500 mt-2 text-sm">

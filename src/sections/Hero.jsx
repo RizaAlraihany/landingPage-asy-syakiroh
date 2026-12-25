@@ -50,19 +50,19 @@ function HeroActions({ mobile = false }) {
     <motion.div
       variants={fadeUp}
       className={mobile
-        ? "relative z-20 mt-3 grid w-full min-w-0 grid-cols-2 gap-2"
+        ? "relative z-20 mt-3 grid w-full min-w-0 grid-cols-2 gap-2 max-[360px]:gap-1.5"
         : "mt-5 flex w-full flex-col justify-center gap-3 sm:flex-row md:mt-4 lg:mt-6"}
     >
       <a
         href="#profil"
-        className={mobile ? "inline-flex min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-gold-500 px-3 py-2 text-[clamp(0.625rem,2.9vw,0.75rem)] font-bold text-primary-950 shadow-lg shadow-gold-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400" : "inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gold-500 px-3 py-2.5 text-[clamp(0.65rem,1.2vw,0.75rem)] font-bold text-primary-950 shadow-lg shadow-gold-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400 md:px-3 md:py-2.5 md:text-[clamp(0.65rem,1.2vw,0.75rem)] lg:gap-2 lg:px-6 lg:py-3.5 lg:text-sm"}
+        className={mobile ? "inline-flex min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-gold-500 px-3 py-2 text-[clamp(0.625rem,2.9vw,0.75rem)] font-bold text-primary-950 shadow-lg shadow-gold-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400 max-[360px]:gap-0.5 max-[360px]:px-2" : "inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gold-500 px-3 py-2.5 text-[clamp(0.65rem,1.2vw,0.75rem)] font-bold text-primary-950 shadow-lg shadow-gold-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400 md:px-3 md:py-2.5 md:text-[clamp(0.65rem,1.2vw,0.75rem)] lg:gap-2 lg:px-6 lg:py-3.5 lg:text-sm"}
       >
         Kenali Ma&apos;had
         <ArrowRight className="h-4 w-4" />
       </a>
       <a
         href="#program"
-        className={mobile ? "inline-flex min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-[clamp(0.625rem,2.9vw,0.75rem)] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20" : "inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2.5 text-[clamp(0.65rem,1.2vw,0.75rem)] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 md:px-3 md:py-2.5 md:text-[clamp(0.65rem,1.2vw,0.75rem)] lg:gap-2 lg:px-6 lg:py-3.5 lg:text-sm"}
+        className={mobile ? "inline-flex min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-[clamp(0.625rem,2.9vw,0.75rem)] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 max-[360px]:gap-0.5 max-[360px]:px-2" : "inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2.5 text-[clamp(0.65rem,1.2vw,0.75rem)] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 md:px-3 md:py-2.5 md:text-[clamp(0.65rem,1.2vw,0.75rem)] lg:gap-2 lg:px-6 lg:py-3.5 lg:text-sm"}
       >
         <Info className="h-4 w-4" />
         {mobile ? "Lihat Program" : "Lihat Program Pendidikan"}
@@ -90,10 +90,15 @@ function HeroCopy({ mobile = false, showActions = true }) {
       <motion.h1
         variants={fadeUp}
         className={mobile
-          ? "max-w-full text-[clamp(0.875rem,4vw,1.25rem)] font-extrabold leading-[1.2] tracking-tight text-white"
+          ? "max-w-full text-[clamp(0.9375rem,4vw,1.25rem)] font-extrabold leading-[1.2] tracking-tight text-white max-[360px]:text-[0.875rem]"
           : "max-w-3xl text-3xl font-black leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.7)] sm:text-4xl md:max-w-[94%] md:text-[clamp(1.25rem,2.6vw,1.75rem)] lg:max-w-3xl lg:text-5xl xl:text-6xl"}
       >
-        Tempat Bertumbuh dalam Ilmu, Adab, dan Akhlak.
+        <span className="md:hidden">
+          Tempat Bertumbuh dalam
+          <br />
+          Ilmu, Adab, dan Akhlak.
+        </span>
+        <span className="hidden md:inline">Tempat Bertumbuh dalam Ilmu, Adab, dan Akhlak.</span>
       </motion.h1>
 
       <motion.p
@@ -126,7 +131,7 @@ export default function Hero() {
           className="mx-auto flex min-w-0 w-full max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[clamp(1.5rem,6.6vw,1.75rem)] border border-white/15 bg-white/[0.08] px-[clamp(1rem,4.2vw,1.25rem)] py-[clamp(0.875rem,3.8vw,1rem)] shadow-[0_18px_50px_rgba(4,57,43,0.2)] backdrop-blur-xl"
           style={{ width: "calc(100vw - 1.5rem)", maxWidth: "calc(100vw - 1.5rem)" }}
         >
-          <div className="grid min-w-0 w-full grid-cols-[minmax(0,1fr)_35%] items-center gap-1.5">
+          <div className="grid min-w-0 w-full grid-cols-[minmax(0,1fr)_35%] items-center gap-1.5 max-[360px]:grid-cols-[minmax(0,1fr)_30%]">
             <HeroCopy mobile showActions={false} />
             <div className="min-w-0 self-end pt-1">
               <img src="/abah&nyai.png" alt="Abah dan Nyai Pengasuh" className="h-auto w-full object-contain object-bottom drop-shadow-2xl" />

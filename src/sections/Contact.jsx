@@ -46,10 +46,10 @@ export default function Contact() {
             <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-sm font-semibold rounded-full mb-4 ring-1 ring-inset ring-primary-500/10">
               Kontak dan Lokasi
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="section-heading text-gray-900">
               Hubungi Pengurus Kami
             </h2>
-            <p className="text-gray-500 mt-4 max-w-md mx-auto text-sm md:text-base">
+            <p className="section-copy text-gray-500 mt-4 max-w-md mx-auto">
               Hubungi pengurus unit putra atau putri untuk informasi ma&apos;had,
               kegiatan santri, pendidikan, dan proses pendaftaran.
             </p>
@@ -70,7 +70,7 @@ export default function Contact() {
                     >
                       Narahubung
                     </span>
-                    <h3 className="text-2xl font-extrabold text-gray-900">
+                    <h3 className="section-subheading text-gray-900">
                       {c.type}
                     </h3>
                   </div>

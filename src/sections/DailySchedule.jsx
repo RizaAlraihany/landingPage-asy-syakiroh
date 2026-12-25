@@ -139,7 +139,7 @@ export default function DailySchedule() {
               Kegiatan Harian
             </span>
             <h2 className="section-title">Jadwal Santri Sehari-hari</h2>
-            <p className="section-desc text-gray-500 text-sm md:text-base mt-3 max-w-2xl mx-auto">
+            <p className="section-desc section-copy text-gray-500 mt-3 max-w-2xl mx-auto">
               Setiap hari dirancang penuh makna — seimbang antara ibadah, ilmu,
               dan istirahat.
             </p>
@@ -191,7 +191,7 @@ export default function DailySchedule() {
             <div>
               <div className="mb-5">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Ritme Kebersamaan</span>
-                <h3 className="mt-2 text-2xl font-extrabold text-gray-900">Kegiatan Mingguan</h3>
+                <h3 className="section-subheading mt-2 text-gray-900">Kegiatan Mingguan</h3>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {weeklyActivities.map((item) => (
@@ -207,7 +207,7 @@ export default function DailySchedule() {
             <div>
               <div className="mb-5">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Agenda Pesantren</span>
-                <h3 className="mt-2 text-2xl font-extrabold text-gray-900">Kegiatan Tahunan</h3>
+                <h3 className="section-subheading mt-2 text-gray-900">Kegiatan Tahunan</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {annualActivities.map((activity) => (

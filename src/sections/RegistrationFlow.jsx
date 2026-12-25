@@ -92,10 +92,10 @@ export default function RegistrationFlow() {
             <span className="inline-block px-4 py-1.5 bg-white/10 border border-white/10 text-white text-sm font-semibold rounded-full mb-4 backdrop-blur-md">
               Alur Pendaftaran
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="section-heading text-white">
               3 Langkah Mudah Menjadi Santri
             </h2>
-            <p className="text-white/70 mt-4 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
+            <p className="section-copy text-white/70 mt-4 max-w-lg mx-auto">
               Proses pendaftaran dirancang sesederhana mungkin agar orang tua dan
               calon santri dapat mendaftar dengan mudah.
             </p>
@@ -128,7 +128,7 @@ export default function RegistrationFlow() {
                         <Icon className={`w-7 h-7 ${c.iconText}`} />
                       </div>
 
-                      <h3 className="text-xl font-bold text-white mb-3">
+                      <h3 className="section-subheading text-white mb-3">
                         {step.title}
                       </h3>
                       <p className="text-white/70 text-sm leading-relaxed mb-8 flex-1">

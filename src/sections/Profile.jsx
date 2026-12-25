@@ -24,10 +24,10 @@ export default function Profile() {
             <div className="mb-4">
               <img src="/arabAsqBlack.png" alt="مَعْهَدُ الشَّاكِرَةِ" className="h-auto w-[180px] object-contain opacity-90 md:w-[220px]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
             </div>
-            <h2 className="mb-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-4xl md:text-5xl lg:text-[3.25rem]">
+            <h2 className="section-heading mb-4 max-w-xl text-primary-900">
               Ma&apos;had Asy-Syakiroh Buntet Pesantren
             </h2>
-            <p className="border-l-4 border-gold-500 bg-gradient-to-r from-gold-50/50 to-transparent py-2 pl-4 text-lg font-medium leading-relaxed text-gray-700 md:text-xl">
+            <p className="section-lead border-l-4 border-gold-500 bg-gradient-to-r from-gold-50/50 to-transparent py-2 pl-4 font-medium text-gray-700">
               Mencetak santri <strong className="text-primary-800">berilmu</strong>, <strong className="text-primary-800">berakhlak</strong>, dan berlandaskan nilai Islam <span className="font-bold text-primary-800">Ahlussunnah Wal Jamaah</span>.
             </p>
           </FadeInSection>
@@ -48,7 +48,7 @@ export default function Profile() {
           </FadeInSection>
 
           <FadeInSection delay={0.4} className="flex h-full flex-col justify-start">
-            <div className="mb-8 space-y-4 text-justify text-sm leading-relaxed text-gray-600 md:text-base">
+            <div className="section-copy mb-8 space-y-4 text-justify text-gray-600">
               <p><strong className="text-primary-800">Ma&apos;had Asy-Syakiroh 1 &amp; 2</strong> merupakan unit asrama pondok pesantren putra dan putri di bawah naungan <strong className="text-primary-800">YLPI Pondok Buntet Pesantren Cirebon</strong>.</p>
               <p>Ma&apos;had ini menyatu dengan sejarah Pondok Buntet Pesantren yang dirintis oleh KH. Muqoyyim pada pertengahan abad ke-18. Di dalamnya, santri mendalami ilmu agama, membiasakan ibadah dan adab, serta menempuh pendidikan formal di sekolah dan madrasah lingkungan Buntet Pesantren.</p>
               <p>Nama Asy-Syakiroh dinisbatkan kepada Hj. Hawa Syakiroh. Berhaluan Ahlussunnah wal Jama&apos;ah, ma&apos;had memadukan kitab kuning, kedisiplinan asrama, dan pembinaan akhlak sesuai tuntunan Rasulullah SAW.</p>

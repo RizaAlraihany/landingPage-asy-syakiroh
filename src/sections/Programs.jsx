@@ -76,10 +76,10 @@ export default function Programs() {
             <span className="inline-block px-4 py-1.5 bg-white/10 text-gold-300 text-sm font-semibold rounded-full mb-3 backdrop-blur-md border border-white/10">
               Program Pendidikan
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white">
+            <h2 className="section-heading text-white">
               Pendidikan Lengkap, Satu Atap
             </h2>
-            <p className="text-white/70 mt-2 max-w-xl mx-auto text-sm md:text-base">
+            <p className="section-copy mt-2 max-w-xl mx-auto text-white/70">
               Pendidikan formal dikelola di lingkungan YLPI Buntet Pesantren, sementara
               pendidikan kepesantrenan dibina melalui pengajian dan pembiasaan di ma&apos;had.
             </p>
@@ -97,7 +97,7 @@ export default function Programs() {
                     <GraduationCap className="w-6 h-6 md:w-7 md:h-7 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-gray-900 text-lg md:text-xl leading-tight">
+                    <h3 className="section-subheading text-gray-900">
                       Pendidikan Formal
                     </h3>
                     <p className="text-primary-600 font-medium text-sm mt-0.5">
@@ -135,7 +135,7 @@ export default function Programs() {
                     <BookOpen className="w-6 h-6 md:w-7 md:h-7 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-gray-900 text-lg md:text-xl leading-tight">
+                    <h3 className="section-subheading text-gray-900">
                       Pendidikan Non-Formal
                     </h3>
                     <p className="text-yellow-600 font-medium text-sm mt-0.5">

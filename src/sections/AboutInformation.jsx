@@ -40,10 +40,10 @@ export default function AboutInformation() {
             <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
               Sambutan
             </span>
-            <h2 className="mt-5 max-w-2xl text-2xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-3xl md:text-4xl">
+            <h2 className="section-heading mt-5 max-w-2xl text-primary-900">
               Menjaga Ilmu, Adab, dan Kebersamaan
             </h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-gray-600 md:text-base">
+            <div className="section-copy mt-6 space-y-4 text-gray-600">
               <p>Assalamu&apos;alaikum warahmatullahi wabarakatuh.</p>
               <p>
                 Segala puji bagi Allah SWT yang telah melimpahkan rahmat dan karunia-Nya kepada kita
@@ -61,7 +61,7 @@ export default function AboutInformation() {
 
           <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
             <FadeInSection delay={0.3}>
-              <div className="space-y-4 text-sm leading-relaxed text-gray-600 md:text-base">
+              <div className="section-copy space-y-4 text-gray-600">
                 <p>
                   Bagi kami, pendidikan pesantren bukan hanya tentang memperoleh pengetahuan, tetapi
                   juga membentuk keimanan, akhlak, adab, kedisiplinan, dan kemandirian. Prosesnya
@@ -106,7 +106,7 @@ export default function AboutInformation() {
               <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
                 Arah Pendidikan
               </span>
-              <h2 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-3xl md:text-4xl">
+              <h2 className="section-heading mt-5 text-primary-900">
                 Visi dan Misi Ma&apos;had
               </h2>
               <blockquote className="mt-6 border-l-4 border-gold-500 bg-gold-50/50 px-5 py-4 text-left text-base font-semibold leading-relaxed text-primary-900 md:px-7 md:text-lg">
@@ -117,7 +117,7 @@ export default function AboutInformation() {
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <FadeInSection delay={0.2}>
-              <h3 className="text-2xl font-bold leading-tight text-primary-900">Misi</h3>
+              <h3 className="section-subheading text-primary-900">Misi</h3>
               <ol className="mt-5 space-y-3">
                 {missions.map((mission, index) => (
                   <li key={mission} className="flex items-start gap-3 text-sm leading-relaxed text-gray-600 md:text-base">
@@ -129,7 +129,7 @@ export default function AboutInformation() {
             </FadeInSection>
 
             <FadeInSection delay={0.3}>
-              <h3 className="text-2xl font-bold leading-tight text-primary-900">Nilai Utama</h3>
+              <h3 className="section-subheading text-primary-900">Nilai Utama</h3>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {values.map(({ icon: Icon, title, description }) => (
                   <div key={title} className="rounded-2xl border border-gray-100 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg">
@@ -153,14 +153,14 @@ export default function AboutInformation() {
               <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
                 Profil Lengkap
               </span>
-              <h2 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight text-primary-900 sm:text-3xl md:text-4xl">
+              <h2 className="section-heading mt-5 text-primary-900">
                 Tentang Ma&apos;had Asy-Syakiroh
               </h2>
             </div>
           </FadeInSection>
 
           <FadeInSection delay={0.2}>
-            <div className="mx-auto mt-10 max-w-4xl space-y-5 text-sm leading-relaxed text-gray-600 md:text-base">
+            <div className="section-copy mx-auto mt-10 max-w-4xl space-y-5 text-gray-600">
               <p>Ma&apos;had Asy-Syakiroh 1 &amp; 2 merupakan salah satu unit asrama (pondok pesantren) putra dan putri di bawah naungan Yayasan Lembaga Pendidikan Islam (YLPI) Pondok Buntet Pesantren, Desa Mertapada Kulon, Kecamatan Astanajapura, Kabupaten Cirebon.</p>
               <p>Keberadaan ma&apos;had ini menyatu dengan sejarah panjang Pondok Buntet Pesantren, salah satu lembaga pendidikan Islam tertua di Indonesia yang dirintis oleh KH. Muqoyyim pada pertengahan abad ke-18. Sebagai bagian dari sistem pesantren yang terintegrasi, Ma&apos;had Asy-Syakiroh hadir untuk mewadahi santri mendalami ilmu agama (<em>tafaqquh fiddin</em>) sekaligus menempuh pendidikan formal di sekolah dan madrasah di lingkungan Buntet Pesantren.</p>
               <p>Nama &ldquo;Asy-Syakiroh&rdquo; dinisbatkan kepada Hj. Hawa Syakiroh, salah satu cucu keluarga besar pengasuh (cucu Nyai Nci, putri Ny. Hj. Umi Farhatussholihah). Dalam perjalanannya, Ma&apos;had Asy-Syakiroh 1 &amp; 2 diasuh oleh jajaran masyayikh Buntet Pesantren, di antaranya almarhum KH. Hasanuddin Kriyani (sesepuh Pondok Buntet Pesantren) dan Ny. Hj. Eni Khunaeniyah Fathoni, bersama dukungan keluarga besar pengasuh lainnya.</p>
@@ -172,7 +172,7 @@ export default function AboutInformation() {
             <div className="mx-auto mt-14 max-w-6xl">
               <div className="mb-6 text-center">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Dokumentasi Ma&apos;had</span>
-                <h3 className="mt-2 text-2xl font-extrabold leading-tight text-primary-900 sm:text-3xl">Galeri Kegiatan Santri</h3>
+                <h3 className="section-subheading mt-2 text-primary-900">Galeri Kegiatan Santri</h3>
                 <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-gray-500">Foto kegiatan santri akan ditambahkan setelah dokumentasi siap.</p>
               </div>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
