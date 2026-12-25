@@ -34,13 +34,17 @@ const santriGallerySlots = [
 const eyebrowClass = "text-[10px] font-semibold uppercase tracking-wider text-primary-600 sm:text-[11px]";
 const sectionHeadingClass = "section-heading mt-3 text-primary-900";
 
-function PortraitFrame({ src, alt, flip = false, name, role, className = "" }) {
+function PortraitFrame({ src, alt, flip = false, zoom = 1, name, role, className = "" }) {
   return (
     <div className={`relative min-h-0 overflow-hidden rounded-2xl bg-primary-50/60 ${className}`}>
       <img
         src={src}
         alt={alt}
-        className={`absolute inset-0 h-full w-full object-cover object-top ${flip ? "-scale-x-100" : ""}`}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        style={{
+          transform: `scaleX(${flip ? -zoom : zoom}) scaleY(${zoom})`,
+          transformOrigin: "center top",
+        }}
         onError={(event) => {
           event.currentTarget.src = SANTRI_IMAGE_URL;
         }}
@@ -153,32 +157,35 @@ export default function AboutInformation() {
 
       <section id="profil-lengkap" className="scroll-mt-20 bg-primary-50/40 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInSection delay={0.1}>
-            <div className="max-w-3xl">
-              <span className="inline-flex rounded-full bg-white px-4 py-1.5 text-primary-700 ring-1 ring-inset ring-primary-500/10"><span className={eyebrowClass}>Profil Lengkap</span></span>
-              <h2 className={sectionHeadingClass}>Tentang Ma&apos;had Asy-Syakiroh</h2>
-              <p className="section-copy mt-3 max-w-2xl text-slate-600">Sejarah, identitas, dan haluan pendidikan yang menjadi bagian dari perjalanan Pondok Buntet Pesantren.</p>
-            </div>
-          </FadeInSection>
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-6">
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+              <FadeInSection delay={0.1}>
+                <div className="max-w-3xl">
+                  <span className="inline-flex rounded-full bg-white px-4 py-1.5 text-primary-700 ring-1 ring-inset ring-primary-500/10"><span className={eyebrowClass}>Profil Lengkap</span></span>
+                  <h2 className={sectionHeadingClass}>Tentang Ma&apos;had Asy-Syakiroh</h2>
+                  <p className="section-copy mt-3 max-w-2xl text-slate-600">Sejarah, identitas, dan haluan pendidikan yang menjadi bagian dari perjalanan Pondok Buntet Pesantren.</p>
+                </div>
+              </FadeInSection>
 
-          <div className="mt-8 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-6">
-            <FadeInSection delay={0.2} className="min-w-0 lg:h-full">
-              <article className="section-copy space-y-3 leading-[1.55] text-slate-600 sm:leading-relaxed">
+              <FadeInSection delay={0.2} className="mt-8">
+                <article className="section-copy space-y-3 leading-[1.55] text-slate-600 sm:leading-relaxed">
                 <p><strong className="font-bold text-primary-900">Ma&apos;had Asy-Syakiroh 1 &amp; 2</strong> merupakan salah satu unit asrama putra dan putri di bawah naungan <strong className="font-bold text-primary-900">Yayasan Lembaga Pendidikan Islam (YLPI) Pondok Buntet Pesantren</strong>, Desa Mertapada Kulon, Kecamatan Astanajapura, Kabupaten Cirebon.</p>
                 <p>Keberadaan ma&apos;had ini menyatu dengan sejarah panjang <strong className="font-bold text-primary-900">Pondok Buntet Pesantren</strong>, salah satu lembaga pendidikan Islam tertua di Indonesia yang dirintis oleh <strong className="font-bold text-primary-900">KH. Muqoyyim</strong> pada pertengahan abad ke-18. Sebagai bagian dari sistem pesantren yang terintegrasi, Ma&apos;had Asy-Syakiroh hadir untuk mewadahi santri mendalami ilmu agama (<em>tafaqquh fiddin</em>) sekaligus menempuh pendidikan formal di sekolah dan madrasah di lingkungan Buntet Pesantren.</p>
                 <p>Nama &ldquo;Asy-Syakiroh&rdquo; dinisbatkan kepada <strong className="font-bold text-primary-900">Hj. Hawa Syakiroh</strong>, salah satu cucu keluarga besar pengasuh (cucu Nyai Nci, putri Ny. Hj. Umi Farhatussholihah). Dalam perjalanannya, Ma&apos;had Asy-Syakiroh 1 &amp; 2 diasuh oleh jajaran masyayikh Buntet Pesantren, di antaranya almarhum KH. Hasanuddin Kriyani dan Ny. Hj. Eni Khunaeniyah Fathoni, bersama dukungan keluarga besar pengasuh lainnya.</p>
                 <p>Berhaluan <strong className="font-bold text-primary-900">Ahlussunnah wal Jama&apos;ah</strong>, Ma&apos;had Asy-Syakiroh memadukan tradisi pengajian kitab kuning, pembiasaan ibadah harian, dan kedisiplinan asrama untuk mencetak generasi santri yang luas ilmunya serta berakhlakul karimah sesuai tuntunan Rasulullah SAW.</p>
-              </article>
-            </FadeInSection>
+                </article>
+              </FadeInSection>
+            </div>
 
-            <FadeInSection delay={0.3} className="min-w-0 lg:h-full">
+            <FadeInSection delay={0.3} className="min-w-0 lg:col-start-2 lg:row-start-1 lg:h-full lg:pt-12">
               <PortraitFrame
                 src="/MAS_DEDE.png"
                 alt="Mas Dede atau Gus Babe"
                 flip
+                zoom={1.22}
                 name="[ISI: Nama]"
                 role="[ISI: Jabatan]"
-                className="aspect-[3/4] max-h-[380px] w-full lg:h-full lg:aspect-auto lg:max-h-none"
+                className="aspect-[3/4] max-h-[380px] w-full lg:h-full lg:max-h-none"
               />
             </FadeInSection>
           </div>
