@@ -1,6 +1,5 @@
 import {
   BookOpen,
-  CalendarDays,
   Camera,
   Heart,
   ImagePlus,
@@ -34,13 +33,13 @@ const santriGallerySlots = [
 const eyebrowClass = "text-[10px] font-semibold uppercase tracking-wider text-primary-600 sm:text-[11px]";
 const sectionHeadingClass = "section-heading mt-3 text-primary-900";
 
-function PortraitFrame({ src, alt, className = "" }) {
+function PortraitFrame({ src, alt, flip = false, className = "" }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border border-white/80 bg-gradient-to-br from-primary-50 via-white to-gold-50 shadow-[0_16px_40px_rgba(15,118,110,0.12)] ${className}`}>
+    <div className={`overflow-hidden rounded-xl bg-primary-50/60 ${className}`}>
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-cover object-top"
+        className={`h-full w-full object-cover object-top ${flip ? "-scale-x-100" : ""}`}
         onError={(event) => {
           event.currentTarget.src = "/santri.png";
         }}
@@ -52,63 +51,51 @@ function PortraitFrame({ src, alt, className = "" }) {
 export default function AboutInformation() {
   return (
     <div className="overflow-x-hidden">
-      <section id="sambutan" className="scroll-mt-20 bg-slate-50/70 py-12 md:py-16 lg:py-20">
+      <section id="sambutan" className="scroll-mt-20 bg-slate-50/70 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInSection delay={0.1}>
-            <div className="max-w-3xl">
-              <span className="inline-flex rounded-full bg-primary-50 px-4 py-1.5 text-primary-700 ring-1 ring-inset ring-primary-500/10">
-                <span className={eyebrowClass}>Sambutan Pengasuh</span>
-              </span>
-              <h1 className="section-heading mt-4 max-w-2xl text-primary-900">
-                Menjaga Ilmu, Adab, dan Kebersamaan
-              </h1>
-              <p className="section-copy mt-3 max-w-2xl text-slate-600">
-                Pesan pengasuh untuk keluarga besar Ma&apos;had Asy-Syakiroh Buntet Pesantren.
-              </p>
-            </div>
-          </FadeInSection>
+          <div className="mb-4 max-w-3xl">
+            <span className="inline-flex rounded-full bg-primary-50 px-4 py-1.5 text-primary-700 ring-1 ring-inset ring-primary-500/10">
+              <span className={eyebrowClass}>Sambutan Pengasuh</span>
+            </span>
+            <h1 className="section-heading mt-3 max-w-2xl text-primary-900">Menjaga Ilmu, Adab, dan Kebersamaan</h1>
+            <p className="section-copy mt-2 max-w-2xl text-slate-600">Pesan pengasuh untuk keluarga besar Ma&apos;had Asy-Syakiroh Buntet Pesantren.</p>
+          </div>
 
-          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
-            <FadeInSection delay={0.2}>
-              <div className="mx-auto w-full max-w-[520px] rounded-[1.75rem] border border-primary-100 bg-white/80 p-3 shadow-[0_20px_60px_rgba(15,118,110,0.1)] sm:p-4 lg:max-w-none">
-                <PortraitFrame
-                  src="/abah.png"
-                  alt="Kyai Pengasuh Ma'had Asy-Syakiroh"
-                  className="aspect-[4/3] max-h-[280px] sm:max-h-none"
-                />
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  <PortraitFrame
-                    src="/nyai.png"
-                    alt="Nyai Pengasuh Ma'had Asy-Syakiroh"
-                    className="aspect-[4/3] max-h-[150px] sm:max-h-none"
-                  />
-                  <div className="flex min-h-[110px] flex-col justify-center rounded-2xl border border-gold-100 bg-gold-50/70 p-3 sm:p-4">
-                    <CalendarDays className="h-5 w-5 text-gold-600" />
-                    <p className="mt-2 text-xs font-bold leading-snug text-primary-900 sm:text-sm">Ruang tumbuh santri yang berilmu dan beradab.</p>
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
+            <div className="lg:col-span-3">
+              <PortraitFrame
+                src="/abah.png"
+                alt="Kyai Pengasuh Ma'had Asy-Syakiroh"
+                flip
+                className="aspect-[3/4]"
+              />
+              <div className="mt-3 border-t border-gold-500/60 pt-3">
+                <p className="text-sm font-semibold leading-snug text-primary-900 sm:text-base">[ISI: Nama Penyampai Sambutan]</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">[ISI: Jabatan / Pengasuh Ma&apos;had]</p>
               </div>
-            </FadeInSection>
+            </div>
 
-            <FadeInSection delay={0.3}>
-              <article className="max-w-prose text-slate-600">
-                <div className="section-copy space-y-4 leading-[1.55] sm:leading-relaxed">
-                  <p className="font-semibold text-primary-800">Assalamu&apos;alaikum warahmatullahi wabarakatuh.</p>
-                  <p>Segala puji bagi Allah SWT yang telah melimpahkan rahmat dan karunia-Nya kepada kita semua. Shalawat serta salam semoga senantiasa tercurah kepada Nabi Muhammad SAW, keluarga, sahabat, dan seluruh umat yang mengikuti ajarannya.</p>
-                  <p>Selamat datang di website resmi Ma&apos;had Asy-Syakiroh Buntet Pesantren. Website ini kami hadirkan sebagai sarana mengenalkan lingkungan pendidikan, kegiatan, dan informasi Ma&apos;had Asy-Syakiroh kepada masyarakat luas.</p>
-                  <p>Bagi kami, pendidikan pesantren bukan hanya tentang memperoleh pengetahuan, tetapi juga membentuk keimanan, akhlak, adab, kedisiplinan, dan kemandirian. Prosesnya berlangsung melalui pembelajaran, pembiasaan ibadah, keteladanan, serta kehidupan bersama yang mengajarkan tanggung jawab dan kepedulian.</p>
-                  <p>Setiap santri memiliki potensi dan perjalanan tumbuh yang berbeda. Karena itu, pendidikan dijalankan dengan kesungguhan, kesabaran, dan pendampingan agar santri berkembang menjadi pribadi yang berilmu, berakhlak mulia, dan bermanfaat bagi lingkungannya.</p>
-                  <p>Kami berharap Ma&apos;had Asy-Syakiroh terus menjadi lingkungan yang mendukung tumbuhnya generasi muslim yang mencintai ilmu, menjaga adab, dan siap mengamalkan nilai kebaikan dalam kehidupan sehari-hari.</p>
-                  <p>Terima kasih kepada orang tua dan wali santri, para guru, alumni, serta semua pihak yang telah memberikan doa, dukungan, dan kontribusi. Semoga segala ikhtiar kita mendapat keberkahan dan rida Allah SWT.</p>
-                  <p>Wassalamu&apos;alaikum warahmatullahi wabarakatuh.</p>
-                </div>
+            <article className="border-l-2 border-emerald-800/30 pl-4 text-sm font-normal leading-[1.6] text-slate-700 sm:pl-5 lg:col-span-6">
+              <div className="space-y-3">
+                <p className="italic font-medium text-primary-800">Assalamu&apos;alaikum warahmatullahi wabarakatuh.</p>
+                <p>Segala puji bagi Allah SWT yang telah melimpahkan rahmat dan karunia-Nya kepada kita semua. Shalawat serta salam semoga senantiasa tercurah kepada Nabi Muhammad SAW, keluarga, sahabat, dan seluruh umat yang mengikuti ajarannya.</p>
+                <p>Selamat datang di website resmi Ma&apos;had Asy-Syakiroh Buntet Pesantren. Website ini kami hadirkan sebagai sarana mengenalkan lingkungan pendidikan, kegiatan, dan informasi Ma&apos;had Asy-Syakiroh kepada masyarakat luas.</p>
+                <p>Bagi kami, pendidikan pesantren bukan hanya tentang memperoleh pengetahuan, tetapi juga membentuk keimanan, akhlak, adab, kedisiplinan, dan kemandirian. Prosesnya berlangsung melalui pembelajaran, pembiasaan ibadah, keteladanan, serta kehidupan bersama yang mengajarkan tanggung jawab dan kepedulian.</p>
+                <p>Setiap santri memiliki potensi dan perjalanan tumbuh yang berbeda. Karena itu, pendidikan dijalankan dengan kesungguhan, kesabaran, dan pendampingan agar santri berkembang menjadi pribadi yang berilmu, berakhlak mulia, dan bermanfaat bagi lingkungannya.</p>
+                <p>Kami berharap Ma&apos;had Asy-Syakiroh terus menjadi lingkungan yang mendukung tumbuhnya generasi muslim yang mencintai ilmu, menjaga adab, dan siap mengamalkan nilai kebaikan dalam kehidupan sehari-hari.</p>
+                <p>Terima kasih kepada orang tua dan wali santri, para guru, alumni, serta semua pihak yang telah memberikan doa, dukungan, dan kontribusi. Semoga segala ikhtiar kita mendapat keberkahan dan rida Allah SWT.</p>
+                <p className="italic font-medium text-primary-800">Wassalamu&apos;alaikum warahmatullahi wabarakatuh.</p>
+              </div>
+            </article>
 
-                <div className="mt-6 border-l-4 border-gold-500 bg-white/80 px-4 py-3 shadow-sm sm:px-5">
-                  <p className="text-sm font-bold text-primary-800 sm:text-base">[ISI: Nama Penyampai Sambutan]</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">[ISI: Jabatan / Pengasuh Ma&apos;had] (menunggu konfirmasi nama dan jabatan)</p>
-                </div>
-              </article>
-            </FadeInSection>
+            <div className="lg:col-span-3">
+              <PortraitFrame
+                src="/MAS_DEDE.png"
+                alt="Mas Dede atau Gus Babe"
+                flip
+                className="aspect-[3/4]"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -138,10 +125,7 @@ export default function AboutInformation() {
           <div className="mt-10 grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
             <FadeInSection delay={0.3}>
               <div className="flex items-end justify-between border-b border-primary-100 pb-3">
-                <div>
-                  <span className={eyebrowClass}>Arah Gerak</span>
-                  <h3 className="section-subheading mt-2 text-primary-900">Misi Ma&apos;had</h3>
-                </div>
+                <div><span className={eyebrowClass}>Arah Gerak</span><h3 className="section-subheading mt-2 text-primary-900">Misi Ma&apos;had</h3></div>
                 <span className="text-xs font-semibold text-primary-300">06 poin</span>
               </div>
               <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -156,10 +140,7 @@ export default function AboutInformation() {
 
             <FadeInSection delay={0.4}>
               <div className="flex items-end justify-between border-b border-primary-100 pb-3">
-                <div>
-                  <span className={eyebrowClass}>Karakter Santri</span>
-                  <h3 className="section-subheading mt-2 text-primary-900">Nilai Utama</h3>
-                </div>
+                <div><span className={eyebrowClass}>Karakter Santri</span><h3 className="section-subheading mt-2 text-primary-900">Nilai Utama</h3></div>
                 <span className="text-xs font-semibold text-primary-300">04 nilai</span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -198,24 +179,14 @@ export default function AboutInformation() {
           <FadeInSection delay={0.3}>
             <div className="mt-12 border-t border-primary-100 pt-8">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <span className={eyebrowClass}>Dokumentasi Ma&apos;had</span>
-                  <h3 className="section-subheading mt-2 text-primary-900">Galeri Kegiatan Santri</h3>
-                </div>
-                <div className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-primary-700 ring-1 ring-inset ring-primary-100">
-                  <Camera className="h-3.5 w-3.5" />
-                  Foto menyusul
-                </div>
+                <div><span className={eyebrowClass}>Dokumentasi Ma&apos;had</span><h3 className="section-subheading mt-2 text-primary-900">Galeri Kegiatan Santri</h3></div>
+                <div className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-primary-700 ring-1 ring-inset ring-primary-100"><Camera className="h-3.5 w-3.5" />Foto menyusul</div>
               </div>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {santriGallerySlots.map((title) => (
                   <div key={title} className="group overflow-hidden rounded-2xl border border-dashed border-primary-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-primary-400 hover:shadow-lg">
                     <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-primary-50 via-white to-gold-50 p-5 text-center">
-                      <div>
-                        <ImagePlus className="mx-auto h-8 w-8 text-primary-300 transition-colors group-hover:text-primary-600" />
-                        <p className="mt-3 text-sm font-semibold leading-snug text-primary-800">{title}</p>
-                        <p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-xs">Ruang dokumentasi kegiatan santri.</p>
-                      </div>
+                      <div><ImagePlus className="mx-auto h-8 w-8 text-primary-300 transition-colors group-hover:text-primary-600" /><p className="mt-3 text-sm font-semibold leading-snug text-primary-800">{title}</p><p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-xs">Ruang dokumentasi kegiatan santri.</p></div>
                     </div>
                   </div>
                 ))}
