@@ -89,7 +89,7 @@ export default function RegistrationFlow() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <FadeInSection delay={0.1}>
           <div className="text-center mb-10 md:mb-16">
-            <span className="inline-block px-4 py-1.5 bg-white/10 border border-white/10 text-white text-sm font-semibold rounded-full mb-4 backdrop-blur-md">
+            <span className="inline-block px-4 py-1.5 bg-white/10 border border-white/10 text-white text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider rounded-full mb-4 backdrop-blur-md">
               Alur Pendaftaran
             </span>
             <h2 className="section-heading text-white">
@@ -160,7 +160,7 @@ export default function RegistrationFlow() {
           <div className="text-center">
             <Link
               to="/daftar"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-gold-500 text-gray-900 font-bold text-base rounded-full hover:bg-gold-400 transition-all duration-300 shadow-[0_8px_30px_rgb(234,179,8,0.3)] hover:shadow-[0_8px_30px_rgb(234,179,8,0.5)] hover:-translate-y-1"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-gold-500 text-gray-900 font-semibold text-xs lg:text-base whitespace-nowrap rounded-full hover:bg-gold-400 transition-all duration-300 shadow-[0_8px_30px_rgb(234,179,8,0.3)] hover:shadow-[0_8px_30px_rgb(234,179,8,0.5)] hover:-translate-y-1"
             >
               Mulai Pendaftaran Sekarang
               <ArrowRight className="w-5 h-5" />

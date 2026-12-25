@@ -18,7 +18,7 @@ export default function Profile() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-x-12 gap-y-12 lg:grid-cols-2 lg:gap-y-16">
           <FadeInSection delay={0.1} className="flex h-full flex-col justify-center">
-            <span className="mb-6 inline-block w-fit rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
+            <span className="mb-6 inline-block w-fit rounded-full bg-primary-50 px-4 py-1.5 text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider text-primary-700 ring-1 ring-inset ring-primary-500/10">
               Profil Pesantren
             </span>
             <div className="mb-4">
@@ -64,13 +64,13 @@ export default function Profile() {
             </Link>
           </FadeInSection>
 
-          <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:gap-6">
+          <div className="grid grid-cols-2 items-start gap-3 lg:gap-6">
             {pillars.map(({ icon: Icon, title, desc }, index) => (
               <FadeInSection key={title} delay={0.2 + index * 0.1}>
-                <div className="group h-full rounded-2xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg">
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 transition-colors group-hover:bg-primary-100"><Icon className="h-5 w-5 text-primary-700" /></div>
-                  <h3 className="text-sm font-bold text-primary-800">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-500">{desc}</p>
+                <div className="group h-full rounded-2xl border border-gray-100 bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg sm:p-4 lg:p-6">
+                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50 transition-colors group-hover:bg-primary-100 sm:h-10 sm:w-10 lg:mb-4 lg:h-11 lg:w-11"><Icon className="h-4 w-4 text-primary-700 sm:h-5 sm:w-5" /></div>
+                  <h3 className="text-sm font-bold leading-snug text-primary-800 sm:text-base lg:text-sm">{title}</h3>
+                  <p className="mt-1.5 text-[11px] leading-snug text-gray-500 sm:text-xs lg:mt-2 lg:text-sm lg:leading-relaxed">{desc}</p>
                 </div>
               </FadeInSection>
             ))}

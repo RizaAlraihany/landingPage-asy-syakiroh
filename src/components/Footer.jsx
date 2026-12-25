@@ -28,7 +28,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <p className="text-primary-300/70 text-sm leading-relaxed mb-5">
+            <p className="text-primary-300/70 text-[11px] sm:text-xs lg:text-sm leading-relaxed mb-5">
               Mencetak santri berilmu, berakhlak, dan berlandaskan nilai Islam
               sejak bergabung dalam keluarga besar Buntet Pesantren.
             </p>
@@ -97,7 +97,7 @@ export default function Footer() {
                 <li key={item}>
                   <a
                     href="#"
-                    className="text-sm text-primary-300/60 hover:text-gold-400 inline-block transition-all duration-200 hover:translate-x-1"
+                    className="text-[11px] sm:text-xs lg:text-sm text-primary-300/60 hover:text-gold-400 inline-block transition-all duration-200 hover:translate-x-1"
                   >
                     {item}
                   </a>
@@ -130,7 +130,7 @@ export default function Footer() {
                     <MapPin className="w-3.5 h-3.5 text-gold-400" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-white mb-0.5">
+                    <p className="text-xs sm:text-sm font-bold text-white mb-0.5">
                       {c.title}
                     </p>
                     <p className="text-xs text-primary-300/60 mb-1.5">

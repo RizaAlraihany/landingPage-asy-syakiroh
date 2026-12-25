@@ -28,8 +28,8 @@
 
   .section-title {
     @apply font-extrabold tracking-tight text-primary-800 font-sans;
-    font-size: clamp(1.25rem, 3.4vw, 2.5rem);
-    line-height: 1.15;
+    font-size: clamp(1.125rem, 4.5vw, 1.5rem);
+    line-height: 1.25;
   }
 
   .section-subtitle {
@@ -40,12 +40,54 @@
 
   .section-heading {
     @apply font-extrabold tracking-tight;
+    font-size: clamp(1.125rem, 4.5vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .section-subheading {
+    @apply font-bold;
+    font-size: 0.875rem;
+    line-height: 1.375;
+  }
+
+  .section-copy {
+    font-size: clamp(0.75rem, 3vw, 0.875rem);
+    line-height: 1.45;
+  }
+
+  .section-lead {
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+    line-height: 1.65;
+  }
+
+  .section-card-copy {
+    font-size: 0.6875rem;
+    line-height: 1.375;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
+  }
+}
+
+@media (min-width: 640px) {
+  .section-subheading {
+    font-size: 1rem;
+  }
+
+  .section-card-copy {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title,
+  .section-heading {
     font-size: clamp(1.25rem, 3.4vw, 2.5rem);
     line-height: 1.15;
   }
 
   .section-subheading {
-    @apply font-bold;
     font-size: clamp(1rem, 2vw, 1.5rem);
     line-height: 1.25;
   }
@@ -55,22 +97,22 @@
     line-height: 1.7;
   }
 
-  .section-lead {
-    font-size: clamp(1rem, 1.7vw, 1.25rem);
-    line-height: 1.65;
-  }
-
   .section-card-copy {
     font-size: clamp(0.75rem, 1.1vw, 0.875rem);
     line-height: 1.6;
   }
-
-  .card {
-    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
-  }
 }
 
 @layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .text-gradient {
     @apply bg-gradient-to-r from-primary-700 to-primary-500 bg-clip-text text-transparent;
   }

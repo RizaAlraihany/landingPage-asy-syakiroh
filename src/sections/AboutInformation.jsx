@@ -37,7 +37,7 @@ export default function AboutInformation() {
             </FadeInSection>
 
             <FadeInSection delay={0.2}>
-            <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
+            <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider text-primary-700 ring-1 ring-inset ring-primary-500/10">
               Sambutan
             </span>
             <h2 className="section-heading mt-5 max-w-2xl text-primary-900">
@@ -103,7 +103,7 @@ export default function AboutInformation() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection delay={0.1}>
             <div className="mx-auto max-w-3xl text-center">
-              <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
+              <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider text-primary-700 ring-1 ring-inset ring-primary-500/10">
                 Arah Pendidikan
               </span>
               <h2 className="section-heading mt-5 text-primary-900">
@@ -150,7 +150,7 @@ export default function AboutInformation() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection delay={0.1}>
             <div className="mx-auto max-w-3xl text-center">
-              <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 ring-1 ring-inset ring-primary-500/10">
+              <span className="inline-block rounded-full bg-primary-50 px-4 py-1.5 text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider text-primary-700 ring-1 ring-inset ring-primary-500/10">
                 Profil Lengkap
               </span>
               <h2 className="section-heading mt-5 text-primary-900">

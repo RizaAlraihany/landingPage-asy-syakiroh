@@ -43,7 +43,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeInSection delay={0.1}>
           <div className="text-center mb-10 md:mb-16">
-            <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-sm font-semibold rounded-full mb-4 ring-1 ring-inset ring-primary-500/10">
+            <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider rounded-full mb-4 ring-1 ring-inset ring-primary-500/10">
               Kontak dan Lokasi
             </span>
             <h2 className="section-heading text-gray-900">
@@ -62,7 +62,7 @@ export default function Contact() {
             return (
               <FadeInSection key={c.type} delay={0.2 + idx * 0.1}>
                 <div
-                  className="bg-white rounded-[2rem] p-8 lg:p-8 border border-slate-200/70 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-primary-200 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col relative group/card h-full"
+                  className="bg-white rounded-[2rem] p-4 sm:p-5 lg:p-8 border border-slate-200/70 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-primary-200 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col relative group/card h-full"
                 >
                   <div className="mb-8">
                     <span
@@ -88,7 +88,7 @@ export default function Contact() {
                         </p>
                         <a
                           href={`tel:${c.phoneRaw}`}
-                          className="text-lg font-bold text-gray-800 hover:text-primary-600 transition-colors"
+                          className="text-sm sm:text-base lg:text-lg font-bold text-gray-800 hover:text-primary-600 transition-colors"
                         >
                           {c.phone}
                         </a>
@@ -109,7 +109,7 @@ export default function Contact() {
                           href={c.mapUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm font-medium text-gray-600 hover:text-primary-600 transition-colors leading-relaxed"
+                          className="text-[11px] sm:text-xs lg:text-sm font-medium text-gray-600 hover:text-primary-600 transition-colors leading-snug lg:leading-relaxed"
                         >
                           {c.location}
                         </a>
@@ -121,7 +121,7 @@ export default function Contact() {
                     href={`https://wa.me/${c.phoneRaw}?text=Assalamu'alaikum, saya ingin menanyakan informasi pendaftaran Ma'had Asy-Syakiroh untuk ${c.type}.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mt-8 flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg ${style.btn}`}
+                    className={`mt-8 flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-semibold text-xs lg:text-sm whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 shadow-lg ${style.btn}`}
                   >
                     <MessageCircle className="w-5 h-5" />
                     Chat WhatsApp
@@ -139,7 +139,7 @@ export default function Contact() {
           <div className="text-center mt-5">
             <Link
               to="/daftar"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary-700 text-white font-bold text-sm rounded-full hover:bg-primary-600 transition-all duration-300 shadow-lg shadow-primary-900/20 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary-700 text-white font-semibold text-xs lg:text-sm whitespace-nowrap rounded-full hover:bg-primary-600 transition-all duration-300 shadow-lg shadow-primary-900/20 hover:-translate-y-0.5"
             >
               Isi Formulir Pendaftaran <ArrowRight className="w-4 h-4" />
             </Link>

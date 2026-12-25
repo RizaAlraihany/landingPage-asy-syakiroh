@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { FadeInSection } from "../components/FadeInSection";
@@ -125,6 +126,7 @@ function TimelineItem({ item, isLast }) {
 }
 
 export default function DailySchedule() {
+  const [activeScheduleTab, setActiveScheduleTab] = useState("daily");
   const half = Math.ceil(schedule.length / 2);
   const leftCol = schedule.slice(0, half);
   const rightCol = schedule.slice(half);
@@ -135,22 +137,41 @@ export default function DailySchedule() {
         <FadeInSection delay={0.1}>
           {/* header */}
           <div className="text-center mb-4 md:mb-6">
-            <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-sm font-semibold rounded-full mb-4 ring-1 ring-inset ring-primary-500/15">
+            <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider rounded-full mb-4 ring-1 ring-inset ring-primary-500/15">
               Kegiatan Harian
             </span>
-            <h2 className="section-title">Jadwal Santri Sehari-hari</h2>
+            <h2 className="section-title">Jadwal Santri</h2>
             <p className="section-desc section-copy text-gray-500 mt-3 max-w-2xl mx-auto">
               Setiap hari dirancang penuh makna — seimbang antara ibadah, ilmu,
               dan istirahat.
             </p>
+
+            <div className="mt-5 inline-flex max-w-full gap-1 rounded-full border border-gray-200 bg-gray-50 p-1" role="tablist" aria-label="Periode jadwal santri">
+              {[
+                ["daily", "Harian"],
+                ["weekly", "Mingguan"],
+                ["annual", "Tahunan"],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeScheduleTab === value}
+                  onClick={() => setActiveScheduleTab(value)}
+                  className={`rounded-full px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:px-4 ${activeScheduleTab === value ? "bg-primary-700 text-white shadow-sm" : "text-gray-500 hover:bg-white hover:text-primary-700"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Legend */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="flex w-full flex-nowrap justify-start gap-1.5 overflow-x-auto no-scrollbar px-1 pb-1 mb-10 sm:justify-center">
             {Object.entries(categoryConfig).map(([, cfg]) => (
               <div
                 key={cfg.label}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ring-inset ${cfg.badge}`}
+                className={`inline-flex flex-shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap ring-inset ${cfg.badge}`}
               >
                 <span>{cfg.emoji}</span>
                 {cfg.label}
@@ -160,6 +181,7 @@ export default function DailySchedule() {
         </FadeInSection>
 
         {/* ── Timeline grid */}
+        {activeScheduleTab === "daily" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 lg:gap-x-16">
           {/* Left column */}
           <div>
@@ -185,10 +207,11 @@ export default function DailySchedule() {
             ))}
           </div>
         </div>
+        )}
 
-        <FadeInSection delay={0.5}>
-          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
+        {activeScheduleTab !== "daily" && <FadeInSection delay={0.5}>
+          <div className="mt-14 grid grid-cols-1 gap-8">
+            {activeScheduleTab === "weekly" && <div>
               <div className="mb-5">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Ritme Kebersamaan</span>
                 <h3 className="section-subheading mt-2 text-gray-900">Kegiatan Mingguan</h3>
@@ -202,9 +225,9 @@ export default function DailySchedule() {
                   </div>
                 ))}
               </div>
-            </div>
+            </div>}
 
-            <div>
+            {activeScheduleTab === "annual" && <div>
               <div className="mb-5">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Agenda Pesantren</span>
                 <h3 className="section-subheading mt-2 text-gray-900">Kegiatan Tahunan</h3>
@@ -216,9 +239,9 @@ export default function DailySchedule() {
                   </span>
                 ))}
               </div>
-            </div>
+            </div>}
           </div>
-        </FadeInSection>
+        </FadeInSection>}
 
         <FadeInSection delay={0.6}>
           <p className="text-center text-xs text-gray-400 mt-8 font-medium">

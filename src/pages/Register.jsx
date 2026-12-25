@@ -7,7 +7,7 @@ export default function Register() {
 
         {/* ── Header ── */}
         <div className="text-center mb-8">
-          <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-sm font-semibold rounded-full mb-4 ring-1 ring-inset ring-primary-500/10">
+          <span className="inline-block px-4 py-1.5 bg-primary-50 text-primary-700 text-[10px] sm:text-[11px] lg:text-sm font-semibold uppercase tracking-wider rounded-full mb-4 ring-1 ring-inset ring-primary-500/10">
             Formulir Pendaftaran
           </span>
           <h1 className="section-heading text-primary-800">
