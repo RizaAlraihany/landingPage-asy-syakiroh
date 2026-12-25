@@ -1,6 +1,7 @@
 import { Shield, Heart, BookOpen, Star, ArrowRight, Users, Award } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FadeInSection } from "../components/FadeInSection";
+import { SANTRI_IMAGE_URL } from "../constants/assets";
 
 const pillars = [
   { icon: BookOpen, title: "Ilmu Agama", desc: "Pengajian kitab kuning, Al-Qur'an, dan ilmu syariat secara terarah." },
@@ -36,7 +37,7 @@ export default function Profile() {
             <div className="relative mt-2 aspect-square w-full max-w-[250px]">
               <div className="pointer-events-none absolute inset-0 translate-x-8 translate-y-8 rounded-full bg-primary-200/40 blur-3xl" />
               <div className="pointer-events-none absolute inset-0 -translate-x-8 -translate-y-8 rounded-full bg-gold-200/30 blur-3xl" />
-              <img src="/santri.png" alt="Santri Ma'had Asy-Syakiroh" className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-transform duration-500 hover:scale-105" />
+              <img src={SANTRI_IMAGE_URL} alt="Santri Ma'had Asy-Syakiroh" className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-transform duration-500 hover:scale-105" />
             </div>
             <div className="h-[100px] w-full max-w-[360px] rounded-2xl border border-primary-700/50 bg-primary-800 px-2 py-2 shadow-xl">
               <div className="grid grid-cols-3 gap-1 divide-x divide-primary-700/50 text-center">

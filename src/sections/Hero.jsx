@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, Building2, Info, Users } from "lucide-react";
 import { motion } from "framer-motion";
+import { SANTRI_IMAGE_URL } from "../constants/assets";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -144,7 +145,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto hidden w-full max-w-[1440px] flex-1 items-center px-4 sm:px-6 md:flex md:px-8">
         <div className="grid w-full grid-cols-12 items-center gap-0 md:gap-4">
           <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.2 }} className="relative z-20 col-span-3 flex items-center justify-start">
-            <img src="/abah.png" alt="Abah Pengasuh" className="h-[300px] w-auto -scale-x-100 object-contain drop-shadow-2xl md:h-[320px] lg:h-[550px] xl:h-[650px] lg:-translate-y-6" onError={(e) => { e.currentTarget.src = "/santri.png"; }} />
+            <img src="/abah.png" alt="Abah Pengasuh" className="h-[300px] w-auto -scale-x-100 object-contain drop-shadow-2xl md:h-[320px] lg:h-[550px] xl:h-[650px] lg:-translate-y-6" onError={(e) => { e.currentTarget.src = SANTRI_IMAGE_URL; }} />
           </motion.div>
 
           <HeroCopy />

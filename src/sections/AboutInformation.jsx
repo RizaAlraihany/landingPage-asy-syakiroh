@@ -7,6 +7,7 @@ import {
   Star,
 } from "lucide-react";
 import { FadeInSection } from "../components/FadeInSection";
+import { SANTRI_IMAGE_URL } from "../constants/assets";
 
 const missions = [
   "Menanamkan nilai keimanan dan ketakwaan kepada Allah SWT.",
@@ -41,7 +42,7 @@ function PortraitFrame({ src, alt, flip = false, className = "" }) {
         alt={alt}
         className={`h-full w-full object-cover object-top ${flip ? "-scale-x-100" : ""}`}
         onError={(event) => {
-          event.currentTarget.url = "https://res.cloudinary.com/wqjvzlr6/image/upload/v1798204612/WEBSITE.png";
+          event.currentTarget.src = SANTRI_IMAGE_URL;
         }}
       />
     </div>
@@ -61,8 +62,8 @@ export default function AboutInformation() {
             <p className="section-copy mt-2 max-w-2xl text-pretty text-slate-600">Pesan pengasuh untuk keluarga besar Ma&apos;had Asy-Syakiroh Buntet Pesantren.</p>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
-            <div className="min-w-0 lg:col-span-4">
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-6">
+            <div className="min-w-0">
               <div className="relative h-[460px] overflow-hidden rounded-2xl bg-primary-50/60 sm:h-[520px] lg:aspect-[3/4] lg:h-auto">
                 <div className="absolute inset-x-0 bottom-0 top-16">
                   <img
@@ -70,7 +71,7 @@ export default function AboutInformation() {
                     alt="Kyai Pengasuh Ma'had Asy-Syakiroh"
                     className="h-full w-full object-cover object-top -scale-x-100"
                     onError={(event) => {
-                      event.currentTarget.src = "/santri.png";
+                      event.currentTarget.src = SANTRI_IMAGE_URL;
                     }}
                   />
                 </div>
@@ -81,7 +82,7 @@ export default function AboutInformation() {
               </div>
             </div>
 
-            <article className="min-w-0 w-full border-l-2 border-emerald-800/30 pl-4 text-pretty text-sm font-normal leading-[1.65] text-slate-700 sm:pl-5 lg:col-span-8">
+            <article className="min-w-0 w-full border-l-2 border-emerald-800/30 pl-4 text-pretty text-sm font-normal leading-[1.65] text-slate-700 sm:pl-5">
               <div className="space-y-3">
                 <p className="italic font-medium text-primary-800">Assalamu&apos;alaikum warahmatullahi wabarakatuh.</p>
                 <p>Segala puji bagi Allah SWT yang telah melimpahkan rahmat dan karunia-Nya kepada kita semua. Shalawat serta salam semoga senantiasa tercurah kepada Nabi Muhammad SAW, keluarga, sahabat, dan seluruh umat yang mengikuti ajarannya.</p>
