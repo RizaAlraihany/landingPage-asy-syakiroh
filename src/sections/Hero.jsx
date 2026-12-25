@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Building2, Info, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { SANTRI_IMAGE_URL } from "../constants/assets";
+import ImageWithLoader from "../components/ImageWithLoader";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -135,7 +136,14 @@ export default function Hero() {
           <div className="grid min-w-0 w-full grid-cols-[minmax(0,1fr)_35%] items-center gap-1.5 max-[360px]:grid-cols-[minmax(0,1fr)_30%]">
             <HeroCopy mobile showActions={false} />
             <div className="min-w-0 self-end pt-1">
-              <img src="/abah&nyai.png" alt="Abah dan Nyai Pengasuh" className="h-auto w-full object-contain object-bottom drop-shadow-2xl" />
+              <ImageWithLoader
+                src="/abah&nyai.png"
+                alt="Abah dan Nyai Pengasuh"
+                showSpinner
+                skeletonClassName="bg-white/10 text-white rounded-xl"
+                wrapperClassName="w-full min-h-[140px]"
+                className="h-auto w-full object-contain object-bottom drop-shadow-2xl"
+              />
             </div>
           </div>
           <HeroActions mobile />
@@ -145,13 +153,28 @@ export default function Hero() {
       <div className="relative z-10 mx-auto hidden w-full max-w-[1440px] flex-1 items-center px-4 sm:px-6 md:flex md:px-8">
         <div className="grid w-full grid-cols-12 items-center gap-0 md:gap-4">
           <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.2 }} className="relative z-20 col-span-3 flex items-center justify-start">
-            <img src="/abah.png" alt="Abah Pengasuh" className="h-[300px] w-auto -scale-x-100 object-contain drop-shadow-2xl md:h-[320px] lg:h-[550px] xl:h-[650px] lg:-translate-y-6" onError={(e) => { e.currentTarget.src = SANTRI_IMAGE_URL; }} />
+            <ImageWithLoader
+              src="/abah.png"
+              alt="Abah Pengasuh"
+              showSpinner
+              skeletonClassName="bg-white/10 text-white rounded-2xl"
+              wrapperClassName="w-full flex justify-start"
+              className="h-[300px] w-auto -scale-x-100 object-contain drop-shadow-2xl md:h-[320px] lg:h-[550px] xl:h-[650px] lg:-translate-y-6"
+              onError={(e) => { e.currentTarget.src = SANTRI_IMAGE_URL; }}
+            />
           </motion.div>
 
           <HeroCopy />
 
           <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.2 }} className="relative z-20 col-span-3 flex items-center justify-end">
-            <img src="/nyai.png" alt="Nyai Pengasuh" className="h-[300px] w-auto -scale-x-100 object-contain drop-shadow-2xl md:h-[320px] lg:h-[550px] xl:h-[650px] lg:-translate-y-6" />
+            <ImageWithLoader
+              src="/nyai.png"
+              alt="Nyai Pengasuh"
+              showSpinner
+              skeletonClassName="bg-white/10 text-white rounded-2xl"
+              wrapperClassName="w-full flex justify-end"
+              className="h-[300px] w-auto -scale-x-100 object-contain drop-shadow-2xl md:h-[320px] lg:h-[550px] xl:h-[650px] lg:-translate-y-6"
+            />
           </motion.div>
         </div>
       </div>

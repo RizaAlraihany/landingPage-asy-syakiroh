@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Register from "./pages/Register";
 import ProfilePage from "./pages/ProfilePage";
+import GalleryPage from "./pages/GalleryPage";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -25,6 +26,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/galeri" element={<GalleryPage />} />
           <Route path="/daftar" element={<Register />} />
         </Routes>
       </main>

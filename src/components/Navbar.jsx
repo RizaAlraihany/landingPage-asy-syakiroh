@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import ImageWithLoader from "./ImageWithLoader";
 
 const navLinks = [
   { label: "Beranda", href: "/" },
@@ -11,11 +12,13 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const scrolled = isScrolled || pathname === "/profile" || pathname === "/galeri";
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -45,7 +48,9 @@ export default function Navbar() {
               className="flex items-center gap-3 group flex-shrink-0"
             >
               <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl overflow-hidden shadow-md ring-1 ring-white/20 flex-shrink-0 bg-white flex items-center justify-center">
-                <img
+                <ImageWithLoader
+                  wrapperClassName="w-full h-full"
+                  skeletonClassName="bg-primary-100/70"
                   src="/logo.png"
                   alt="Logo Ma'had Asy-Syakiroh"
                   className="w-full h-full object-contain"
@@ -73,14 +78,14 @@ export default function Navbar() {
             </Link>
 
             <nav
-              className="hidden md:flex items-center gap-1"
+              className="hidden items-center gap-3 md:flex lg:gap-1"
               aria-label="Navigasi utama"
             >
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                  className={`rounded-xl px-2 py-2 text-xs font-semibold transition-all duration-200 lg:px-4 lg:text-sm ${
                     scrolled
                       ? "text-gray-800 hover:text-primary-700 hover:bg-primary-50"
                       : "text-white/85 hover:text-white hover:bg-white/10"
@@ -91,10 +96,10 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 lg:gap-3">
               <Link
                 to="/daftar"
-                className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-gold-500 text-primary-900 font-bold text-sm rounded-2xl hover:bg-gold-400 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+                className="hidden items-center gap-2 whitespace-nowrap rounded-2xl bg-gold-500 px-3 py-2 text-xs font-bold text-primary-900 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400 hover:shadow-lg active:translate-y-0 md:inline-flex lg:px-5 lg:py-2.5 lg:text-sm"
               >
                 Daftar Sekarang
               </Link>

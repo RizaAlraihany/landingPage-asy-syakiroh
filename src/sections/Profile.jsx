@@ -1,7 +1,8 @@
 import { Shield, Heart, BookOpen, Star, ArrowRight, Users, Award } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FadeInSection } from "../components/FadeInSection";
-import { SANTRI_IMAGE_URL } from "../constants/assets";
+import ImageWithLoader from "../components/ImageWithLoader";
+import { PROFILE_IMAGE_URL } from "../constants/assets";
 
 const pillars = [
   { icon: BookOpen, title: "Ilmu Agama", desc: "Pengajian kitab kuning, Al-Qur'an, dan ilmu syariat secara terarah." },
@@ -24,7 +25,14 @@ export default function Profile() {
                 Profil Pesantren
               </span>
               <div className="mb-4">
-                <img src="/arabAsqBlack.png" alt="مَعْهَدُ الشَّاكِرَةِ" className="h-auto w-[180px] object-contain opacity-90 md:w-[220px]" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                <ImageWithLoader
+                  src="/arabAsqBlack.png"
+                  alt="مَعْهَدُ الشَّاكِرَةِ"
+                  wrapperClassName="w-[180px] md:w-[220px] min-h-[44px]"
+                  skeletonClassName="bg-primary-100/60 rounded-lg"
+                  className="h-auto w-full object-contain opacity-90"
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                />
               </div>
               <h2 className="section-heading mb-4 max-w-xl text-primary-900">
                 Ma&apos;had Asy-Syakiroh Buntet Pesantren
@@ -57,7 +65,14 @@ export default function Profile() {
               <div className="relative h-[360px] w-full overflow-hidden rounded-t-2xl bg-primary-50/60">
                 <div className="pointer-events-none absolute inset-0 translate-x-8 translate-y-8 rounded-full bg-primary-200/40 blur-3xl" />
                 <div className="pointer-events-none absolute inset-0 -translate-x-8 -translate-y-8 rounded-full bg-gold-200/30 blur-3xl" />
-                <img src={SANTRI_IMAGE_URL} alt="Santri Ma'had Asy-Syakiroh" className="absolute inset-0 z-10 h-full w-full object-cover object-top drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-transform duration-500 hover:scale-105" />
+                <ImageWithLoader
+                  src={PROFILE_IMAGE_URL}
+                  alt="Santri Ma'had Asy-Syakiroh"
+                  showSpinner
+                  skeletonClassName="bg-primary-100/80 text-primary-600"
+                  wrapperClassName="absolute inset-0 z-10 h-full w-full"
+                  className="h-full w-full object-cover object-top drop-shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-transform duration-500 hover:scale-105"
+                />
               </div>
               <div className="h-[100px] w-full rounded-b-2xl border border-primary-700/50 bg-primary-800 px-2 py-2 shadow-xl">
                 <div className="grid grid-cols-3 gap-1 divide-x divide-primary-700/50 text-center">
