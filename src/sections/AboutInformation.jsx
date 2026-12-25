@@ -57,12 +57,12 @@ export default function AboutInformation() {
             <span className="inline-flex rounded-full bg-primary-50 px-4 py-1.5 text-primary-700 ring-1 ring-inset ring-primary-500/10">
               <span className={eyebrowClass}>Sambutan Pengasuh</span>
             </span>
-            <h1 className="section-heading mt-3 max-w-2xl text-primary-900">Menjaga Ilmu, Adab, dan Kebersamaan</h1>
-            <p className="section-copy mt-2 max-w-2xl text-slate-600">Pesan pengasuh untuk keluarga besar Ma&apos;had Asy-Syakiroh Buntet Pesantren.</p>
+            <h1 className="section-heading mt-3 max-w-2xl text-balance text-primary-900">Menjaga Ilmu, Adab, dan Kebersamaan</h1>
+            <p className="section-copy mt-2 max-w-2xl text-pretty text-slate-600">Pesan pengasuh untuk keluarga besar Ma&apos;had Asy-Syakiroh Buntet Pesantren.</p>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-6">
-            <div className="lg:col-span-3">
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,3fr)] lg:gap-6">
+            <div className="min-w-0 lg:col-span-1">
               <PortraitFrame
                 src="/abah.png"
                 alt="Kyai Pengasuh Ma'had Asy-Syakiroh"
@@ -75,7 +75,7 @@ export default function AboutInformation() {
               </div>
             </div>
 
-            <article className="border-l-2 border-emerald-800/30 pl-4 text-sm font-normal leading-[1.6] text-slate-700 sm:pl-5 lg:col-span-6">
+            <article className="min-w-0 w-full border-l-2 border-emerald-800/30 pl-4 text-pretty text-sm font-normal leading-[1.6] text-slate-700 sm:pl-5 lg:col-span-1">
               <div className="space-y-3">
                 <p className="italic font-medium text-primary-800">Assalamu&apos;alaikum warahmatullahi wabarakatuh.</p>
                 <p>Segala puji bagi Allah SWT yang telah melimpahkan rahmat dan karunia-Nya kepada kita semua. Shalawat serta salam semoga senantiasa tercurah kepada Nabi Muhammad SAW, keluarga, sahabat, dan seluruh umat yang mengikuti ajarannya.</p>
@@ -88,7 +88,7 @@ export default function AboutInformation() {
               </div>
             </article>
 
-            <div className="lg:col-span-3">
+            <div className="min-w-0 lg:col-span-1">
               <PortraitFrame
                 src="/MAS_DEDE.png"
                 alt="Mas Dede atau Gus Babe"
