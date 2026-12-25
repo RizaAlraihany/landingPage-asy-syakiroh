@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock3 } from "lucide-react";
 import { FadeInSection } from "../components/FadeInSection";
 
 const schedule = [
@@ -72,7 +72,7 @@ const annualActivities = [
   "Seminar dan pelatihan santri",
   "Perlombaan antar santri",
   "Maulid Nabi Muhammad SAW",
-  "Qishotul Mi&apos;raj",
+  "Qishotul Mi'raj",
   "Hari Santri Nasional",
 ];
 
@@ -166,22 +166,21 @@ export default function DailySchedule() {
             </div>
           </div>
 
-          {/* Legend */}
-          <div className="flex w-full flex-nowrap justify-start gap-1.5 overflow-x-auto no-scrollbar px-1 pb-1 mb-10 sm:justify-center">
-            {Object.entries(categoryConfig).map(([, cfg]) => (
-              <div
-                key={cfg.label}
-                className={`inline-flex flex-shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap ring-inset ${cfg.badge}`}
-              >
-                <span>{cfg.emoji}</span>
-                {cfg.label}
-              </div>
-            ))}
-          </div>
         </FadeInSection>
 
         {/* ── Timeline grid */}
         {activeScheduleTab === "daily" && (
+        <>
+        <div className="mb-6 flex flex-col gap-3 border-b border-primary-100 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-600 sm:text-[11px]">Rutinitas Santri</span>
+            <h3 className="section-subheading mt-2 text-gray-900">Kegiatan Harian</h3>
+          </div>
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1.5 text-[11px] font-semibold text-primary-700">
+            <Clock3 className="h-3.5 w-3.5" />
+            {schedule.length} waktu kegiatan
+          </span>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 lg:gap-x-16">
           {/* Left column */}
           <div>
@@ -207,6 +206,7 @@ export default function DailySchedule() {
             ))}
           </div>
         </div>
+        </>
         )}
 
         {activeScheduleTab !== "daily" && <FadeInSection delay={0.5}>
@@ -228,15 +228,28 @@ export default function DailySchedule() {
             </div>}
 
             {activeScheduleTab === "annual" && <div>
-              <div className="mb-5">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Agenda Pesantren</span>
-                <h3 className="section-subheading mt-2 text-gray-900">Kegiatan Tahunan</h3>
+              <div className="mb-6 flex flex-col gap-3 border-b border-primary-100 pb-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-600 sm:text-[11px]">Agenda Pesantren</span>
+                  <h3 className="section-subheading mt-2 text-gray-900">Rangkaian Kegiatan Tahunan</h3>
+                </div>
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1.5 text-[11px] font-semibold text-primary-700">
+                  <CalendarDays className="h-3.5 w-3.5" />
+                  {annualActivities.length} agenda
+                </span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {annualActivities.map((activity) => (
-                  <span key={activity} className="rounded-full border border-primary-100 bg-primary-50 px-3 py-2 text-xs font-semibold text-primary-700">
-                    {activity}
-                  </span>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {annualActivities.map((activity, index) => (
+                  <div key={activity} className="group relative overflow-hidden rounded-2xl border border-primary-100 bg-gradient-to-br from-white to-primary-50/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg">
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-700 text-white shadow-md shadow-primary-700/20 transition-transform duration-300 group-hover:scale-105">
+                        <CalendarDays className="h-4 w-4" />
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary-300">Agenda {String(index + 1).padStart(2, "0")}</span>
+                    </div>
+                    <p className="text-xs font-bold leading-snug text-gray-800 sm:text-sm">{activity}</p>
+                    <div className="absolute -bottom-5 -right-5 h-16 w-16 rounded-full bg-gold-100/70 transition-transform duration-500 group-hover:scale-150" />
+                  </div>
                 ))}
               </div>
             </div>}
