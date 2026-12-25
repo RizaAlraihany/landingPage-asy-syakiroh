@@ -210,7 +210,7 @@ export default function DailySchedule() {
         )}
 
         {activeScheduleTab !== "daily" && <FadeInSection delay={0.5}>
-          <div className="mt-14 grid grid-cols-1 gap-8">
+          <div className="mt-0 grid grid-cols-1 gap-8">
             {activeScheduleTab === "weekly" && <div>
               <div className="mb-5">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-primary-600">Ritme Kebersamaan</span>
